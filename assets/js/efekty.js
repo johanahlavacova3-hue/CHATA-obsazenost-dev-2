@@ -34,6 +34,22 @@
     });
   }
 
+  // barva hlavičky podle listu pod ní (data-hlavicka="oranz|modra|zelena")
+  var barevne = document.querySelectorAll('[data-hlavicka]');
+  if (hl && barevne.length) {
+    var barvaHlavicky = function () {
+      var h = hl.offsetHeight, barva = '';
+      Array.prototype.forEach.call(barevne, function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top <= h + 2 && r.bottom > h / 2) barva = s.getAttribute('data-hlavicka');   // list hned pod hlavičkou ji obarví
+      });
+      ['oranz', 'modra', 'zelena'].forEach(function (b) { hl.classList.toggle('hlavicka--' + b, b === barva); });
+    };
+    window.addEventListener('scroll', barvaHlavicky, { passive: true });
+    window.addEventListener('resize', barvaHlavicky);
+    barvaHlavicky();
+  }
+
   var rok = document.getElementById('rok');
   if (rok) rok.textContent = new Date().getFullYear();
 })();

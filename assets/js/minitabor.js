@@ -70,17 +70,6 @@
     } else cislo.textContent = String(cil);
   }
 
-  /* ---------- hlavička je zelená, dokud je pod ní zelený odpočet ---------- */
-  var hl = document.querySelector('.hlavicka'), zelena = el('odpocet');
-  function barvaHlavicky() {
-    if (!hl || !zelena) return;
-    var r = zelena.getBoundingClientRect();
-    hl.classList.toggle('hlavicka--zelena', r.bottom > hl.offsetHeight / 2 && r.top <= hl.offsetHeight);
-  }
-  window.addEventListener('scroll', barvaHlavicky, { passive: true });
-  window.addEventListener('resize', barvaHlavicky);
-  barvaHlavicky();
-
   /* ---------- QR kód a tlačítko přihlášky ---------- */
   var odkaz = el('prihlaskaOdkaz'), qr = el('qr');
   if (C.PRIHLASKA_URL) {

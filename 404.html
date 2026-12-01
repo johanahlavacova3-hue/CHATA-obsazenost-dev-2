@@ -10,48 +10,33 @@
   <link rel="stylesheet" href="https://use.typekit.net/msh8cqt.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body class="stranka-404">
+
+  <!-- ============ HLAVIČKA ============ -->
   <header class="hlavicka">
-    <a class="logo" href="index.html" aria-label="Poutníci – chata">Poutníci</a>
+    <a class="logo" href="index.html" aria-label="Poutníci – úvod">Poutníci</a>
+
     <button class="menu-tl" type="button" aria-expanded="false" aria-controls="menu">
       <span class="skryte">Menu</span><span class="menu-tl__car" aria-hidden="true"></span>
     </button>
+
     <nav class="menu" id="menu" aria-label="Hlavní menu">
-      <a class="menu__o-nas" href="404.html">O nás</a>
-      <a class="menu__akce" href="404.html">Akce</a>
-      <a class="menu__oddil" href="404.html">Oddíl</a>
+      <a class="menu__kontakty" href="index.html#vedouci">Kontakty</a>
       <a class="menu__minitabor" href="minitabor.html">Minitábor</a>
-      <a class="menu__plechovky" href="404.html">Plechovky</a>
-      <a class="menu__chata" href="index.html">Chata</a>
-      <a class="menu__fotky" href="404.html">Fotky</a>
+      <a class="menu__chata" href="chata.html">Chata</a>
     </nav>
   </header>
 
-  <main class="chyba404">
-    <h1 class="nadpis">Tady ještě nic není</h1>
-    <p class="odstavec">Tahle část webu se teprve staví – jako naše chata. Zatím se můžete podívat, jak chata vypadá a kdy je volná.</p>
-    <a class="pilulka" href="index.html">Zpět na chatu</a>
-    <div class="chyba404__pila" aria-hidden="true"><img src="assets/img/ikony/pila.svg" alt=""></div>
+  <main>
+    <section class="list list--makame list--404" id="makame" data-hlavicka="modra">
+      <h1 class="makame__nazev"><img src="assets/img/uvod/makame.svg" alt="Makáme na tom!" width="515" height="335"></h1>
+      <p class="makame__text">Tahle stránka ještě není hotová! <br>Zatím máme pouze pár <br>stránek, ale připravujeme <br>další.</p>
+      <a class="tl-velke tl-velke--bile makame__tl makame__tl--1" href="chata.html">Chata</a>
+      <a class="tl-velke tl-velke--bile makame__tl makame__tl--2" href="minitabor.html">Minitábor</a>
+      <div class="makame__pila" aria-hidden="true"><img src="assets/img/uvod/pila-velka.svg" alt="" width="1135" height="815"></div>
+    </section>
   </main>
 
-  <style>
-    .chyba404 { position: relative; min-height: calc(100vh - var(--vyska-hlavicky)); padding: 40px 16px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 28px; overflow: hidden; }
-    .chyba404 > * { position: relative; z-index: 1; }
-    .chyba404 .nadpis { max-width: 10em; }
-    /* velká nakloněná pila – řeže */
-    .chyba404__pila { position: absolute !important; z-index: 0 !important; right: -4vw; bottom: 6%; width: min(62vw, 980px); rotate: -14deg; opacity: .95; pointer-events: none; }
-    .chyba404__pila img { display: block; width: 100%; }
-    @media (prefers-reduced-motion: no-preference) {
-      .chyba404__pila img { animation: rezani 1.1s ease-in-out infinite; }
-      @keyframes rezani { 0%, 100% { translate: -3% 0; } 50% { translate: 3% 0; } }
-    }
-    @media (max-width: 699px) { .chyba404__pila { width: 92vw; right: -18vw; bottom: 4%; opacity: .2; } }
-    @media (min-width: 1100px) {
-      .chyba404 { padding: calc(60 * var(--u)) calc(42 * var(--u)); gap: calc(60 * var(--u)); }
-      .chyba404 .nadpis, .chyba404 .odstavec { position: relative; left: auto; top: auto; }
-      .chyba404 .pilulka { height: calc(39 * var(--u)); padding: 0 calc(36 * var(--u)); font-size: calc(15 * var(--u)); border-radius: calc(10 * var(--u)); }
-    }
-  </style>
   <script src="assets/js/efekty.js"></script>
 </body>
 </html>
