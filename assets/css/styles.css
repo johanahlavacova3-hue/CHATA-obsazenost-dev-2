@@ -379,14 +379,6 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .odhal { opacity: 0; translate: 0 14px; transition: opacity .6s ease, translate .6s ease; }
   .odhal.je-videt { opacity: 1; translate: 0 0; }
 
-  /* menu: pod položkou se „namaluje“ turistická značka bílá–modrá–bílá */
-  .menu a:not([aria-current])::after {
-    content: ''; position: absolute; left: 50%; bottom: 3px; width: 18px; height: 9px; translate: -50% 0; scale: 0 1;
-    background: linear-gradient(#fff 0 33%, var(--modra) 33% 67%, #fff 67%); outline: 1px solid rgba(0,0,0,.08);
-    transition: scale .25s ease;
-  }
-  .menu a:not([aria-current]):hover::after { scale: 1 1; }
-
   /* tlačítka: malý krok nahoru */
   .pilulka, .prepinac__tl, .kalendar__sipka { transition: translate .2s ease, background-color .2s ease, color .2s ease; }
   .pilulka:hover { translate: 0 -2px; }
@@ -820,33 +812,27 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   @keyframes smerovka { from { translate: 0 -50%; } to { translate: .22em -50%; } }
 }
 
-/* --- tráva u stanů: trsy stébel, každý se kývá ve větru jinak --- */
-.stany__trava path { fill: var(--zelena); }
+/* --- tráva u stanů: stébla jako v návrhu, každé se kývá ve větru s posunem --- */
+.steblo { fill: var(--zelena); }
 @media (prefers-reduced-motion: no-preference) {
-  .trs { transform-box: fill-box; transform-origin: 50% 100%; animation: trs 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.41s); }
-  @keyframes trs { 0%, 100% { transform: skewX(6deg); } 50% { transform: skewX(-10deg); } }
+  .steblo { transform-box: fill-box; transform-origin: 50% 100%; animation: steblo 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.23s); }
+  @keyframes steblo { 0%, 100% { rotate: 0deg; } 50% { rotate: -14deg; } }
 }
 
 /* --- pruh „Přihlásit se můžete do…“: rychlejší, s turistickými značkami --- */
 .pruh__pas { padding-left: 0 !important; }
 .pruh__pas span { display: inline-flex; align-items: center; width: auto !important; padding: 0 !important; }
-.pruh__pas b { font-family: var(--pismo-cond); font-weight: var(--tucne); --w: 900; --d: var(--cond); font-stretch: condensed; margin-left: .3em; }
-.pruh__pas span::after {
-  content: ''; flex: none; width: 1.7em; height: .95em; margin: 0 2.2em; border-radius: 2px;
-  background: linear-gradient(#fff 0 33%, var(--modra) 33% 67%, #fff 67%); box-shadow: 0 0 0 1px rgba(0, 64, 255, .15);
-}
+.pruh__pas span { padding-right: 110px !important; }
+@media (min-width: 1100px) { .pruh__pas span { padding-right: calc(150 * var(--u)) !important; } }
 @media (prefers-reduced-motion: no-preference) {
   .pruh__pas { animation: pruh 13s linear infinite; }
   .pruh:hover .pruh__pas { animation-play-state: paused; }
-  .pruh__pas span::after { animation: znacka 1.6s ease-in-out infinite; }
-  .pruh__pas span:nth-child(even)::after { animation-delay: -.8s; }
   @keyframes pruh { to { translate: -50% 0; } }
-  @keyframes znacka { 0%, 100% { rotate: -8deg; } 50% { rotate: 8deg; } }
 }
 
 /* --- čísla kroků: větší, se stínem; při najetí zoranžoví a poskočí --- */
-.krok__cislo { font-size: 170px; text-shadow: .045em .045em 0 color-mix(in srgb, var(--modra-svetla), var(--namornicka) 12%); transition: color .3s ease, text-shadow .3s ease, scale .5s cubic-bezier(.3, 1.8, .5, 1), rotate .5s cubic-bezier(.3, 1.8, .5, 1); }
-.krok:hover .krok__cislo { color: var(--oranz); text-shadow: .045em .045em 0 var(--namornicka); scale: 1.12; rotate: -8deg; }
+.krok__cislo { font-size: 170px; transition: color .3s ease, scale .5s cubic-bezier(.3, 1.8, .5, 1), rotate .5s cubic-bezier(.3, 1.8, .5, 1); }
+.krok:hover .krok__cislo { color: var(--oranz); scale: 1.12; rotate: -8deg; }
 .krok:nth-child(even):hover .krok__cislo { rotate: 7deg; }
 @media (min-width: 1100px) { .krok__cislo { font-size: calc(340 * var(--u)); } }
 
@@ -858,49 +844,29 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 
 /* --- úvod: typografie podnadpisu --- */
 .hero__pod { font-size: 30px; }
-.hero__razitko {
-  display: inline-block; padding: .2em .34em .14em; margin-right: .15em; border-radius: .22em;
-  background: var(--krem); color: var(--oranz); rotate: -4deg; text-box: trim-both cap alphabetic;
-}
-.znacka {
-  display: inline-block; width: 1.25em; height: .72em; margin: 0 .7em; vertical-align: .08em; border-radius: .08em;
-  background: linear-gradient(var(--krem) 0 33%, var(--modra) 33% 67%, var(--krem) 67%);
-}
 @media (min-width: 1100px) {
   .hero__pod { top: calc(866 * var(--u)); font-size: calc(46 * var(--u)); letter-spacing: .01em; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero__razitko { animation: razitko 5s 1.4s ease-in-out infinite; }
-  @keyframes razitko { 0%, 80%, 100% { rotate: -4deg; scale: 1; } 86% { rotate: 3deg; scale: 1.08; } 92% { rotate: -6deg; scale: .98; } }
-  .znacka { animation: znacka 2.2s ease-in-out infinite; }
-  .znacka + .hero__razitko ~ .znacka { animation-delay: -1.1s; }
-}
-
 /* --- patička s povinnými údaji --- */
-.paticka { margin-top: 64px; padding: 44px 16px 24px; background: var(--namornicka); color: var(--krem); font-size: 16px; line-height: 1.45; }
+.paticka { margin-top: 64px; padding: 44px 16px 24px; background: var(--pozadi); color: var(--text); border-top: 1px solid rgba(0, 0, 0, .1); font-size: 16px; line-height: 1.45; }
 .paticka p { margin: 0 0 6px; }
 .paticka a { color: inherit; text-decoration: none; }
-.paticka a:hover { color: var(--oranz); text-decoration: underline; }
-.paticka__znacka { display: flex; flex-direction: column; width: 46px; height: 26px; margin-bottom: 22px; border-radius: 3px; overflow: hidden; }
-.paticka__znacka i { flex: 1; background: var(--krem); }
-.paticka__znacka i:nth-child(2) { background: var(--oranz); }
+.paticka a:hover { color: var(--modra); text-decoration: underline; }
 .paticka__obsah { display: grid; gap: 28px; }
 .paticka__logo { display: inline-block; font-family: var(--pismo-logo); font-weight: 900; font-size-adjust: none; font-size: 52px; line-height: 1; color: var(--oranz) !important; text-decoration: none !important; margin-bottom: 8px; }
-.paticka__nadpis { margin: 0 0 12px; font-family: var(--pismo-cond); font-weight: var(--tucne); --w: 900; --d: var(--cond); font-stretch: condensed; font-size: 20px; line-height: 1; text-transform: uppercase; letter-spacing: .02em; color: var(--modra-svetla); }
-.paticka__spodek { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(242, 239, 229, .2); font-size: 13px; opacity: .75; display: grid; gap: 6px; }
+.paticka__nadpis { margin: 0 0 12px; font-family: var(--pismo-cond); font-weight: var(--tucne); --w: 900; --d: var(--cond); font-stretch: condensed; font-size: 20px; line-height: 1; text-transform: uppercase; letter-spacing: .02em; color: var(--text); }
+.paticka__spodek { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(0, 0, 0, .1); font-size: 13px; color: var(--sedy); display: grid; gap: 6px; }
 @media (min-width: 700px) { .paticka__obsah { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) {
   .paticka { margin-top: calc(140 * var(--u)); padding: calc(80 * var(--u)) calc(40 * var(--u)) calc(34 * var(--u)); font-size: calc(18 * var(--u)); }
   .paticka p { margin-bottom: calc(7 * var(--u)); }
-  .paticka__znacka { width: calc(56 * var(--u)); height: calc(32 * var(--u)); margin-bottom: calc(30 * var(--u)); }
-  .paticka__obsah { grid-template-columns: 1.15fr 1.5fr 1fr .8fr; gap: calc(48 * var(--u)); }
+    .paticka__obsah { grid-template-columns: 1.15fr 1.5fr 1fr .8fr; gap: calc(48 * var(--u)); }
   .paticka__logo { font-size: calc(80 * var(--u)); margin-bottom: calc(10 * var(--u)); }
   .paticka__nadpis { font-size: calc(22 * var(--u)); margin-bottom: calc(18 * var(--u)); }
   .paticka__spodek { margin-top: calc(64 * var(--u)); padding-top: calc(22 * var(--u)); font-size: calc(14 * var(--u)); display: flex; justify-content: space-between; gap: calc(40 * var(--u)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .paticka__znacka { transform-origin: 0 100%; animation: znacka 2.4s ease-in-out infinite; }
-}
+  }
 .stranka-404 .paticka { margin-top: 0; }
 
 /* --- textová stránka (Ochrana osobních údajů) --- */

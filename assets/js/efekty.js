@@ -34,7 +34,6 @@
   if (pat && O) {
     var r = function (t, pre) { return t ? '<p>' + (pre || '') + esc(t) + '</p>' : ''; };
     pat.innerHTML =
-      '<div class="paticka__znacka" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<div class="paticka__obsah">' +
         '<div class="paticka__sl paticka__sl--logo"><a class="paticka__logo" href="index.html">' + esc(O.nazev) + '</a>' + r(O.podtitul) + '</div>' +
         '<div class="paticka__sl"><h2 class="paticka__nadpis">Provozovatel</h2>' + r(O.provozovatel) + r(O.sidlo) + r(O.ico, 'IČO: ') + r(O.rejstrik) + r(O.ucet, 'Účet: ') + '</div>' +
