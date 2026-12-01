@@ -18,7 +18,7 @@
   --text: #111111;
   --sedy: #a1a1a1;
   --placeholder: #d9d9d9;
-  --modra: #1a3ff4;
+  --modra: #183ff5;
   --modra-svetla: #d9dfed;
   --panel: #e8ebf2;
   --oranz: #ef8733;
@@ -544,12 +544,13 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 }
 .tl-velke--oranz { background: var(--oranz); color: #fff; }
 .tl-velke--oranz:hover { background: #e07420; }
-.tl-velke--bile { background: #fff; color: var(--modra); }
+.tl-velke--bile { background: #f7f7f7; color: var(--modra); }
 .tl-velke--bile:hover { background: var(--modra-svetla); }
 
 /* 4. Chci na minitábor – mobil/tablet */
 .list--chci { padding-bottom: 0; }
-.stany { width: min(100%, 560px); align-self: center; }
+.stany { position: relative; width: min(100%, 560px); align-self: center; aspect-ratio: 890 / 515; }
+.stany img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pruh { margin: 0 -16px; background: var(--modra-svetla); color: var(--modra); overflow: hidden; white-space: nowrap; padding: 8px 0; }
 .pruh__pas { display: inline-flex; }
 .pruh__pas span { font-size: 16px; line-height: 1; padding-right: 90px; text-box: trim-both cap alphabetic; }
@@ -563,12 +564,13 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 .krok { position: relative; display: grid; gap: 12px; padding-top: 110px; }
 .krok__cislo {
   position: absolute; left: 0; top: 0; font-family: var(--pismo-logo); font-weight: 900; color: var(--modra-svetla);
-  font-size: 140px; line-height: 1; font-size-adjust: cap-height .72; z-index: 0; text-box: trim-both cap alphabetic;
+  font-size: 140px; line-height: 1; font-size-adjust: cap-height .72; z-index: 0; padding: .25em .35em; overflow: visible; text-box: none;
 }
 .krok__tl { display: block; padding: 11px 16px; border-radius: 999px; background: var(--oranz); color: #fff; text-align: center; text-decoration: none; text-transform: uppercase; font-family: var(--pismo-cond); font-weight: 700; --w: 700; font-size: 18px; line-height: 1; text-box: trim-both cap alphabetic; }
 .krok__tl:hover { background: #e07420; }
-.krok__datum { font-family: var(--pismo-cond); font-weight: 700; --w: 700; text-transform: uppercase; color: #a8a8a8; font-size: 20px; line-height: 1; text-box: trim-both cap alphabetic; }
-.krok > :not(.krok__cislo) { position: relative; z-index: 1; }
+.krok__datum { font-family: var(--pismo-cond); font-weight: 700; --w: 700; text-transform: uppercase; color: #a1a1a1; font-size: 20px; line-height: 1; text-box: trim-both cap alphabetic; }
+@media (max-width: 1099px) { .krok > :not(.krok__cislo) { position: relative; z-index: 1; } }
+.krok > :not(.krok__cislo) { z-index: 1; }
 .krok__pozn { color: var(--sedy); font-size: 15px; line-height: 1.25; }
 .krok .maly-text a { color: inherit; }
 
@@ -590,8 +592,9 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   /* 4. chci na minitábor (y = px návrhu − 58) */
   .list--chci { display: block; }
   .list--chci .tl-velke--oranz { left: calc(40 * var(--u)); top: calc(460 * var(--u)); width: calc(880 * var(--u)); height: calc(60 * var(--u)); padding: calc(21.5 * var(--u)) 0 0; font-size: calc(23.5 * var(--u)); }
-  .stany { left: calc(1015 * var(--u)); top: calc(82 * var(--u)); width: calc(890 * var(--u)); max-width: none; }
-  .pruh { left: 0; right: 0; top: calc(600 * var(--u)); height: calc(28 * var(--u)); margin: 0; padding: calc(8 * var(--u)) 0 0; }
+  .list--chci .stany { position: absolute; left: calc(1015 * var(--u)); top: calc(82 * var(--u)); width: calc(890 * var(--u)); max-width: none; }
+  .pruh { left: 0; right: 0; top: calc(600 * var(--u)); height: calc(32 * var(--u)); margin: 0; padding: calc(8 * var(--u)) 0 0; }
+  .modra { z-index: 1; }
   .pruh__pas { padding-left: calc(91 * var(--u)); }
   .pruh__pas span { font-size: calc(19 * var(--u)); width: calc(690 * var(--u)); padding: 0; flex: none; }
   .modra { left: 0; right: 0; top: calc(631 * var(--u)); bottom: 0; margin: 0; padding: 0; display: block; }
@@ -612,7 +615,7 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .krok .maly-text { top: calc(57 * var(--u)); width: calc(440 * var(--u)); }
   .krok--3 .maly-text { width: calc(372 * var(--u)); }
   .krok--2 .maly-text { width: calc(345 * var(--u)); }
-  .krok__cislo { left: auto; translate: -50% -50%; font-size: calc(278 * var(--u)); z-index: 0; }
+  .krok__cislo { left: auto; translate: -50% -50%; font-size: calc(278 * var(--u)); z-index: 0; padding: .25em .35em; }
   .krok--1 .krok__cislo { left: calc(196 * var(--u)); top: calc(-192 * var(--u)); }
   .krok--2 .krok__cislo { left: calc(207 * var(--u)); top: calc(-200 * var(--u)); }
   .krok--3 .krok__cislo { left: calc(208 * var(--u)); top: calc(-235 * var(--u)); }
@@ -639,11 +642,48 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .tl-velke, .krok__tl { transition: translate .2s ease, background-color .2s ease; }
   .tl-velke:hover, .krok__tl:hover { translate: 0 -2px; }
   /* stany se jemně pohupují ve větru */
-  .stany { transform-origin: 50% 70%; animation: stany 6s ease-in-out infinite; }
-  @keyframes stany { 0%, 100% { rotate: 0deg; } 50% { rotate: -.8deg; } }
   /* čísla kroků naskočí postupně */
-  .krok.odhal .krok__cislo { scale: .6; opacity: 0; transition: scale .6s cubic-bezier(.3, 1.6, .5, 1), opacity .4s ease; transition-delay: inherit; }
-  .krok.odhal.je-videt .krok__cislo { scale: 1; opacity: 1; }
+
   .qr-ram { transition: rotate .3s cubic-bezier(.3, 1.8, .5, 1); }
   .qr-ram:hover { rotate: -3deg; }
+}
+
+/* --- 9b. vzdušnější rozestupy a živější pohyb (stránka Minitábor) --- */
+.stranka-minitabor main > .list + .list { margin-top: 64px; }
+@media (min-width: 1100px) {
+  .stranka-minitabor main > .list + .list { margin-top: calc(140 * var(--u)); }
+  .stranka-minitabor main > .list--chci + .list { margin-top: calc(160 * var(--u)); }
+  .stranka-minitabor main > .list--odpocet + .list { margin-top: calc(80 * var(--u)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* tráva u stanů se vlní ve větru – stejně jako u domku v Ceníku na Chatě */
+  .stany__trava { animation: vitr 4.5s ease-in-out infinite; transform-origin: 50% 100%; }
+  /* stany: po zobrazení lehce „dosednou“, pak klid */
+  .stany.odhal .stany__stany { translate: 0 -18px; transition: translate .9s cubic-bezier(.3, 1.5, .5, 1) .15s; }
+  .stany.odhal.je-videt .stany__stany { translate: 0 0; }
+
+  /* čísla kroků: postupně naskočí a pak se pomalu houpou, každé jinak */
+  .krok__cislo { animation: cislo-houpe 5s ease-in-out infinite; transform-origin: 50% 80%; }
+  .krok--2 .krok__cislo { animation-delay: -1.2s; }
+  .krok--3 .krok__cislo { animation-delay: -2.4s; }
+  .krok--4 .krok__cislo { animation-delay: -3.6s; }
+  @keyframes cislo-houpe { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(-4deg) translateY(-8px); } }
+  .krok.odhal .krok__cislo { opacity: 0; transition: opacity .6s ease .1s; }
+  .krok.odhal.je-videt .krok__cislo { opacity: 1; }
+  .krok:hover .krok__cislo { animation-duration: 1.2s; }
+
+  /* tlačítka: jemný lesk při najetí */
+  .tl-velke, .krok__tl { position: relative; overflow: hidden; }
+  .tl-velke::after, .krok__tl::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; skew: -20deg;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); translate: 0 0; pointer-events: none;
+  }
+  .tl-velke:hover::after, .krok__tl:hover::after { translate: 520% 0; transition: translate .7s ease; }
+
+  /* QR rámeček a fotky vedoucích ožijí při najetí */
+  .kontakt__foto img { transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
+  .kontakt:hover .kontakt__foto img { scale: 1.06; }
+  .mapa { transition: box-shadow .3s ease; }
+  .mapa:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, .12); }
 }
