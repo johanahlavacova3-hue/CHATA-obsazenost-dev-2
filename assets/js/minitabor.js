@@ -25,6 +25,15 @@
   var t = el('terminText');
   if (t) t.textContent = start.getDate() + '. ' + mes[start.getMonth()] + ' – ' + konec.getDate() + '. ' + mes[konec.getMonth()] + ' ' + konec.getFullYear();
   if (el('odkazMapy') && C.MAPY_URL) el('odkazMapy').href = C.MAPY_URL;
+  if (el('zavaznaOdkaz') && C.ZAVAZNA_URL) {
+    el('zavaznaOdkaz').href = C.ZAVAZNA_URL;
+    if (/^https?:/.test(C.ZAVAZNA_URL)) { el('zavaznaOdkaz').target = '_blank'; el('zavaznaOdkaz').rel = 'noopener'; }
+  }
+  if (el('dokumentyOdkaz')) {
+    if (C.DOKUMENTY_URL) { el('dokumentyOdkaz').href = C.DOKUMENTY_URL; el('dokumentyOdkaz').target = '_blank'; el('dokumentyOdkaz').rel = 'noopener'; }
+    else el('dokumentyOdkaz').addEventListener('click', function (e) { e.preventDefault(); });
+  }
+  if (el('mapaRam') && C.MAPA_IFRAME) el('mapaRam').src = C.MAPA_IFRAME;
 
   /* ---------- velké číslo: šířka jako v návrhu (1175 px z 1920) v jakémkoli písmu ---------- */
   var obal = el('odpocetCislo'), vnitrek = obal && obal.querySelector('.odpocet__vnitrek');

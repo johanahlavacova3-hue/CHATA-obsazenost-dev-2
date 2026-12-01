@@ -84,13 +84,64 @@
       <div class="nahledy" id="galerieNahledy" role="tablist" aria-label="Výběr fotky"></div>
     </section>
 
-    <!-- ============ 4. PŘIHLÁŠKA ============ -->
-    <section class="list list--prihlaska" id="prihlaska">
+    <!-- ============ 4. CHCI NA MINITÁBOR ============ -->
+    <section class="list list--chci" id="prihlaska">
       <h2 class="nadpis">Chci na minitábor</h2>
       <p class="odstavec">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Mauris tincidunt sem sed arcu. Aenean vel massa quis mauris vehicula lacinia. Praesent vitae arcu tempor neque lacinia pretium. Mauris metus. Fusce aliquam</p>
+      <a class="tl-velke tl-velke--oranz" id="zavaznaOdkaz" href="#prihlaseni">Závazně se přihlásit</a>
+      <img class="stany" src="assets/img/stany.svg" alt="" width="890" height="515">
+      <div class="pruh" aria-label="Přihlásit se můžete do 1. 4. 2027">
+        <div class="pruh__pas" aria-hidden="true">
+          <span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span><span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span><span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span>
+          <span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span><span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span><span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span>
+        </div>
+      </div>
+      <div class="modra">
+        <p class="modra__text">Ještě nevíte, jestli budete moct jet? Budeme vám držet místo!<br>Nezávazně se přihlaste už za 3&nbsp;min! Pomocí QR, nebo odkazem níže</p>
+        <a class="tl-velke tl-velke--bile" id="prihlaskaOdkaz" href="https://forms.gle/EDHBgMK3LBi7hWQQ7" target="_blank" rel="noopener">Nezávazně se přihlásit</a>
+        <div class="qr-ram"><div class="qr" id="qr" role="img" aria-label="QR kód s odkazem na nezávaznou přihlášku"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 5. PŘIHLÁŠENÍ – 4 KROKY ============ -->
+    <section class="list list--kroky" id="prihlaseni">
+      <h2 class="nadpis">Přihlášení na<br>minitábor</h2>
+      <ol class="kroky">
+        <li class="krok krok--1">
+          <span class="krok__cislo" aria-hidden="true">1</span>
+          <h3 class="titulek">Vyplňte dokumenty</h3>
+          <p class="maly-text">Stáhněte dokumenty a vyplňte je. Pozor! Některé dokumenty se odevzdávají až před odjezdem.</p>
+          <a class="krok__tl" id="dokumentyOdkaz" href="#" download>Stáhnout dokumenty</a>
+        </li>
+        <li class="krok krok--2">
+          <span class="krok__cislo" aria-hidden="true">2</span>
+          <h3 class="titulek">Pošlete nám dokumenty</h3>
+          <p class="maly-text">Buď přineste na oddíl, nebo pošlete na mail : <a href="mailto:turistikazebrak@email.cz">turistikazebrak@email.cz</a></p>
+          <p class="krok__datum">Do 1.&nbsp;4.&nbsp;2027</p>
+        </li>
+        <li class="krok krok--3">
+          <span class="krok__cislo" aria-hidden="true">3</span>
+          <h3 class="titulek">Pošleme vám informace</h3>
+          <p class="maly-text">Co se týče platby, věcí s sebou, odjezdu a všeho potřebného.</p>
+          <p class="krok__datum">Do 8.&nbsp;4.&nbsp;2027</p>
+        </li>
+        <li class="krok krok--4">
+          <span class="krok__cislo" aria-hidden="true">4</span>
+          <h3 class="titulek">Platba</h3>
+          <p class="maly-text">Platbu prosím pošlete dle informací, které dostanete v dostatečném předstihu.</p>
+          <p class="krok__datum">Do 1.&nbsp;7.&nbsp;2027</p>
+          <p class="krok__pozn">*V případě jakýchkoliv potíží s termínem nás kontaktujte, něco vymyslíme.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ 6. KONTAKTY ============ -->
+    <section class="list list--kontakty" id="kontakty">
+      <h2 class="nadpis">Kontakty</h2>
+      <p class="odstavec">Potřebujete poradit? Chcete nám něco sdělit? Neváhejte se na nás obrátit!</p>
       <div class="kontakty">
         <div class="kontakt">
-          <span class="kontakt__foto" aria-hidden="true"></span>
+          <span class="kontakt__foto"><img src="assets/img/kontakty/vedouci-1.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
           <div class="kontakt__text">
             <h3 class="titulek">Tomáš Černý</h3>
             <p class="kontakt__role">Hlavní vedoucí</p>
@@ -99,7 +150,7 @@
           </div>
         </div>
         <div class="kontakt">
-          <span class="kontakt__foto" aria-hidden="true"></span>
+          <span class="kontakt__foto"><img src="assets/img/kontakty/vedouci-2.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
           <div class="kontakt__text">
             <h3 class="titulek">Tomáš Černý</h3>
             <p class="kontakt__role">Hlavní vedoucí</p>
@@ -108,9 +159,13 @@
           </div>
         </div>
       </div>
-      <div class="qr" id="qr" role="img" aria-label="QR kód s odkazem na přihlášku"></div>
-      <p class="prihlaska__text titulek">Nezávazně se přihlaste už za<br class="jen-pc"> 3&nbsp;min! Pomocí QR, nebo<br class="jen-pc"> odkazem níže</p>
-      <a class="prihlaska__tl" id="prihlaskaOdkaz" href="https://forms.gle/EDHBgMK3LBi7hWQQ7" target="_blank" rel="noopener">Nezávazně se přihlásit</a>
+      <div class="mapa">
+        <iframe id="mapaRam" title="Místo Minitábora na mapě" loading="lazy" src="https://frame.mapy.cz/turisticka?x=13.2833231&amp;y=50.0531928&amp;z=15&amp;source=coor&amp;id=13.2833231%2C50.0531928"></iframe>
+      </div>
+      <div class="oddil">
+        <h3 class="titulek">Oddíl</h3>
+        <p class="maly-text">Každý pátek od 16.00–17.30 HOD.<br>Vápenice 56, Žebrák</p>
+      </div>
     </section>
   </main>
 

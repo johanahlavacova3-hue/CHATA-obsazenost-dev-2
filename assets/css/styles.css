@@ -470,9 +470,9 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .list--omin { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .list--omin .nadpis, .list--omin .odstavec { grid-column: 1 / -1; }
   .list--omin .foto { grid-column: 2; grid-row: 3; }
-  .list--prihlaska { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  .list--prihlaska .nadpis, .list--prihlaska .odstavec { grid-column: 1 / -1; }
-  .list--prihlaska .kontakty { grid-row: 3 / span 3; }
+  .list--kontakty { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .list--kontakty .nadpis, .list--kontakty .odstavec { grid-column: 1 / -1; }
+  .list--kontakty .kontakty { grid-row: 3 / span 3; }
 }
 
 /* ---------- POČÍTAČ – plátno 1:1 (souřadnice = px návrhu, y od spodku hlavičky) ---------- */
@@ -508,15 +508,14 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .list--mtgalerie .nahled { width: calc(194 * var(--u)); height: calc(111 * var(--u)); aspect-ratio: auto; }
 
   /* 4. přihláška */
-  .list--prihlaska { display: block; }
-  .list--prihlaska .kontakty { grid-row: auto; }
-  .list--prihlaska .kontakt { left: calc(40 * var(--u)); }
-  .list--prihlaska .kontakt:first-child { top: calc(702 * var(--u)); }
-  .list--prihlaska .kontakt:last-child { top: calc(852 * var(--u)); }
-  .list--prihlaska .kontakt__text { left: calc(141 * var(--u)); }
+  .list--kontakty { display: block; }
+  .list--kontakty .kontakty { grid-row: auto; }
+  .list--kontakty .kontakt { left: calc(40 * var(--u)); }
+  .list--kontakty .kontakt:first-child { top: calc(672 * var(--u)); }
+  .list--kontakty .kontakt:last-child { top: calc(822 * var(--u)); }
+  .list--kontakty .kontakt__text { left: calc(141 * var(--u)); }
   /* řádky 25 px od sebe: verzálky 13 px + mezera 12 px (text je oříznutý na verzálky) */
-  .kontakt__role, .list--prihlaska .kontakt__text a { font-size: calc(18 * var(--u)); line-height: calc(25 * var(--u)); margin: 0 0 calc(12 * var(--u)); }
-  .qr { left: calc(1201 * var(--u)); top: calc(202 * var(--u)); width: calc(470 * var(--u)); height: calc(470 * var(--u)); }
+  .kontakt__role, .list--kontakty .kontakt__text a { font-size: calc(18 * var(--u)); line-height: calc(25 * var(--u)); margin: 0 0 calc(12 * var(--u)); }
   .prihlaska__text { left: calc(1202 * var(--u)); top: calc(721 * var(--u)); width: calc(470 * var(--u)); line-height: calc(39.5 * var(--u)); }
   .prihlaska__tl {
     left: calc(1200 * var(--u)); top: calc(889 * var(--u)); width: calc(460 * var(--u)); height: calc(21 * var(--u));
@@ -532,4 +531,119 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .info__polozka:hover .ikona { rotate: -8deg; }
   .odpocet__uz.odhal, .odpocet__do.odhal { translate: 0 24px; }
   .odpocet__uz.odhal.je-videt, .odpocet__do.odhal.je-videt { translate: 0 0; }
+}
+
+
+/* =========================================================
+   9. MINITÁBOR – Chci na minitábor · 4 kroky · Kontakty
+   ========================================================= */
+/* velká tlačítka (pilulky) */
+.tl-velke {
+  display: block; padding: 18px 16px; border-radius: 999px; text-align: center; text-decoration: none; text-transform: uppercase;
+  font-family: var(--pismo-cond); font-weight: 700; --w: 700; font-size: 20px; line-height: 1; letter-spacing: .01em; text-box: trim-both cap alphabetic;
+}
+.tl-velke--oranz { background: var(--oranz); color: #fff; }
+.tl-velke--oranz:hover { background: #e07420; }
+.tl-velke--bile { background: #fff; color: var(--modra); }
+.tl-velke--bile:hover { background: var(--modra-svetla); }
+
+/* 4. Chci na minitábor – mobil/tablet */
+.list--chci { padding-bottom: 0; }
+.stany { width: min(100%, 560px); align-self: center; }
+.pruh { margin: 0 -16px; background: var(--modra-svetla); color: var(--modra); overflow: hidden; white-space: nowrap; padding: 8px 0; }
+.pruh__pas { display: inline-flex; }
+.pruh__pas span { font-size: 16px; line-height: 1; padding-right: 90px; text-box: trim-both cap alphabetic; }
+.modra { margin: -22px -16px 0; background: var(--modra); color: #fff; padding: 32px 16px 40px; display: grid; gap: 24px; }
+.modra__text { font-size: 18px; line-height: 1.35; }
+.qr-ram { width: min(100%, 260px); aspect-ratio: 1; background: #fff; border-radius: 14px; padding: 7.4%; }
+.qr-ram .qr { width: 100%; height: 100%; background: transparent; }
+
+/* 5. kroky – mobil/tablet */
+.kroky { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
+.krok { position: relative; display: grid; gap: 12px; padding-top: 110px; }
+.krok__cislo {
+  position: absolute; left: 0; top: 0; font-family: var(--pismo-logo); font-weight: 900; color: var(--modra-svetla);
+  font-size: 140px; line-height: 1; font-size-adjust: cap-height .72; z-index: 0; text-box: trim-both cap alphabetic;
+}
+.krok__tl { display: block; padding: 11px 16px; border-radius: 999px; background: var(--oranz); color: #fff; text-align: center; text-decoration: none; text-transform: uppercase; font-family: var(--pismo-cond); font-weight: 700; --w: 700; font-size: 18px; line-height: 1; text-box: trim-both cap alphabetic; }
+.krok__tl:hover { background: #e07420; }
+.krok__datum { font-family: var(--pismo-cond); font-weight: 700; --w: 700; text-transform: uppercase; color: #a8a8a8; font-size: 20px; line-height: 1; text-box: trim-both cap alphabetic; }
+.krok > :not(.krok__cislo) { position: relative; z-index: 1; }
+.krok__pozn { color: var(--sedy); font-size: 15px; line-height: 1.25; }
+.krok .maly-text a { color: inherit; }
+
+/* 6. kontakty – mobil/tablet */
+.kontakt__foto { overflow: hidden; border-radius: 10px; }
+.kontakt__foto img { width: 100%; height: 100%; object-fit: cover; }
+.mapa { aspect-ratio: 830 / 439; border-radius: 14px; overflow: hidden; background: #dfe7d3; }
+.mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
+.oddil .titulek { margin-bottom: 12px; }
+
+@media (min-width: 700px) {
+  .kroky { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .modra { grid-template-columns: 1fr auto; }
+  .modra .qr-ram { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* ---------- POČÍTAČ 1:1 ---------- */
+@media (min-width: 1100px) {
+  /* 4. chci na minitábor (y = px návrhu − 58) */
+  .list--chci { display: block; }
+  .list--chci .tl-velke--oranz { left: calc(40 * var(--u)); top: calc(460 * var(--u)); width: calc(880 * var(--u)); height: calc(60 * var(--u)); padding: calc(21.5 * var(--u)) 0 0; font-size: calc(23.5 * var(--u)); }
+  .stany { left: calc(1015 * var(--u)); top: calc(82 * var(--u)); width: calc(890 * var(--u)); max-width: none; }
+  .pruh { left: 0; right: 0; top: calc(600 * var(--u)); height: calc(28 * var(--u)); margin: 0; padding: calc(8 * var(--u)) 0 0; }
+  .pruh__pas { padding-left: calc(91 * var(--u)); }
+  .pruh__pas span { font-size: calc(19 * var(--u)); width: calc(690 * var(--u)); padding: 0; flex: none; }
+  .modra { left: 0; right: 0; top: calc(631 * var(--u)); bottom: 0; margin: 0; padding: 0; display: block; }
+  .modra > * { position: absolute; }
+  .modra__text { left: calc(40 * var(--u)); top: calc(64 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(25 * var(--u)); text-box: trim-both cap alphabetic; }
+  .modra .tl-velke--bile { left: calc(470 * var(--u)); top: calc(209 * var(--u)); width: calc(450 * var(--u)); height: calc(59 * var(--u)); padding: calc(21 * var(--u)) 0 0; font-size: calc(23.5 * var(--u)); }
+  .modra .qr-ram { left: calc(1530 * var(--u)); top: calc(69 * var(--u)); width: calc(256 * var(--u)); height: calc(258 * var(--u)); padding: calc(19 * var(--u)); border-radius: calc(14 * var(--u)); }
+
+  /* 5. kroky */
+  .list--kroky { display: block; }
+  .list--kroky .nadpis { line-height: calc(122 * var(--u)); }
+  .kroky { position: absolute; inset: 0; display: block; }
+  .krok { position: absolute; top: calc(701 * var(--u)); width: calc(440 * var(--u)); display: block; padding: 0; }
+  .krok > * { position: absolute; left: 0; }
+  .krok--1 { left: calc(40 * var(--u)); } .krok--2 { left: calc(510 * var(--u)); }
+  .krok--3 { left: calc(980 * var(--u)); } .krok--4 { left: calc(1451 * var(--u)); }
+  .krok .titulek { top: 0; white-space: nowrap; }
+  .krok .maly-text { top: calc(57 * var(--u)); width: calc(440 * var(--u)); }
+  .krok--3 .maly-text { width: calc(372 * var(--u)); }
+  .krok--2 .maly-text { width: calc(345 * var(--u)); }
+  .krok__cislo { left: auto; translate: -50% -50%; font-size: calc(278 * var(--u)); z-index: 0; }
+  .krok--1 .krok__cislo { left: calc(196 * var(--u)); top: calc(-192 * var(--u)); }
+  .krok--2 .krok__cislo { left: calc(207 * var(--u)); top: calc(-200 * var(--u)); }
+  .krok--3 .krok__cislo { left: calc(208 * var(--u)); top: calc(-235 * var(--u)); }
+  .krok--4 .krok__cislo { left: calc(196 * var(--u)); top: calc(-256 * var(--u)); }
+  .krok__tl { top: calc(161 * var(--u)); left: calc(-2 * var(--u)); width: calc(405 * var(--u)); height: calc(40 * var(--u)); padding: calc(12 * var(--u)) 0 0; font-size: calc(22 * var(--u)); }
+  .krok__datum { top: calc(172 * var(--u)); width: calc(405 * var(--u)); text-align: center; font-size: calc(25 * var(--u)); }
+  .krok__pozn { top: calc(217 * var(--u)); width: calc(420 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(25 * var(--u)); text-box: trim-both cap alphabetic; }
+
+  /* 6. kontakty */
+  .list--kontakty .kontakt__foto { border-radius: calc(12 * var(--u)); }
+  .mapa { left: calc(1009 * var(--u)); top: calc(202 * var(--u)); width: calc(830 * var(--u)); height: calc(439 * var(--u)); aspect-ratio: auto; border-radius: calc(14 * var(--u)); }
+  .oddil { left: calc(1011 * var(--u)); top: calc(680 * var(--u)); width: calc(700 * var(--u)); }
+  .oddil .titulek { margin: 0 0 calc(24 * var(--u)); }
+  .oddil .maly-text { font-size: calc(20 * var(--u)); line-height: calc(26 * var(--u)); }
+  /* galerie s 23 fotkami: náhledy plné velikosti, řada se dá posouvat */
+  .list--mtgalerie .nahledy { left: calc(20 * var(--u)); right: calc(20 * var(--u)); overflow-x: auto; justify-content: safe center; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .list--mtgalerie .nahled { flex: none; scroll-snap-align: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* pruh s termínem pomalu ujíždí jako cedule */
+  .pruh__pas { animation: pruh 36s linear infinite; }
+  @keyframes pruh { to { translate: -50% 0; } }
+  .tl-velke, .krok__tl { transition: translate .2s ease, background-color .2s ease; }
+  .tl-velke:hover, .krok__tl:hover { translate: 0 -2px; }
+  /* stany se jemně pohupují ve větru */
+  .stany { transform-origin: 50% 70%; animation: stany 6s ease-in-out infinite; }
+  @keyframes stany { 0%, 100% { rotate: 0deg; } 50% { rotate: -.8deg; } }
+  /* čísla kroků naskočí postupně */
+  .krok.odhal .krok__cislo { scale: .6; opacity: 0; transition: scale .6s cubic-bezier(.3, 1.6, .5, 1), opacity .4s ease; transition-delay: inherit; }
+  .krok.odhal.je-videt .krok__cislo { scale: 1; opacity: 1; }
+  .qr-ram { transition: rotate .3s cubic-bezier(.3, 1.8, .5, 1); }
+  .qr-ram:hover { rotate: -3deg; }
 }
