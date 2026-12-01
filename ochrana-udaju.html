@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ochrana osobních údajů – Poutníci</title>
+  <!-- Písma z Adobe Fonts (projekt msh8cqt): gamay, gamay-condensed, cheesecake.
+       V nastavení projektu na fonts.adobe.com musí být Character set „All Characters“ (kvůli ř, ě, č, š, ž). -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/msh8cqt.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="stranka-text">
+
+  <!-- ============ HLAVIČKA ============ -->
+  <header class="hlavicka">
+    <a class="logo" href="index.html" aria-label="Poutníci – úvod">Poutníci</a>
+
+    <button class="menu-tl" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="skryte">Menu</span><span class="menu-tl__car" aria-hidden="true"></span>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Hlavní menu">
+      <a class="menu__kontakty" href="index.html#vedouci">Kontakty</a>
+      <a class="menu__minitabor" href="minitabor.html">Minitábor</a>
+      <a class="menu__chata" href="chata.html">Chata</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="list list--text" id="ochrana">
+      <h1 class="nadpis">Ochrana osobních údajů</h1>
+      <p class="pozor"><!-- POZOR: vzorový text – doplň údaje a nech ho zkontrolovat vedením spolku. --> Údaje o správci se doplňují v souboru assets/js/udaje.js (patička) a níže v tomto textu.</p>
+
+      <h2>Kdo údaje zpracovává</h2>
+      <p>Správcem osobních údajů je <b>DOPLŇ: název spolku, z. s.</b>, IČO DOPLŇ, se sídlem DOPLŇ (dále „oddíl“). Kontakt: <a href="mailto:turistikazebrak@email.cz">turistikazebrak@email.cz</a>.</p>
+
+      <h2>Jaké údaje a proč</h2>
+      <ul>
+        <li><b>Přihláška na Minitábor</b> – jméno a datum narození dítěte, jméno, telefon a e-mail zákonného zástupce, zdravotní informace potřebné pro bezpečný pobyt dítěte na táboře. Účel: organizace tábora a péče o děti.</li>
+        <li><b>Rezervace chaty</b> – jméno, telefon a e-mail. Účel: domluva a evidence pronájmu.</li>
+        <li><b>Fotografie z akcí</b> – zveřejňujeme jen se souhlasem zákonného zástupce, souhlas lze kdykoli odvolat.</li>
+      </ul>
+
+      <h2>Jak dlouho</h2>
+      <p>Údaje z přihlášek uchováváme po dobu nezbytnou pro konání akce a následné vyúčtování, nejdéle DOPLŇ let. Poté je smažeme.</p>
+
+      <h2>Kdo k nim má přístup</h2>
+      <p>Jen vedoucí oddílu. Nezávazná přihláška běží přes Google Formuláře (Google Ireland Ltd.), mapa se načítá ze služby Mapy.cz (Seznam.cz, a.s.). Údaje nikomu neprodáváme ani nepředáváme.</p>
+
+      <h2>Cookies</h2>
+      <p>Tento web sám nepoužívá žádné cookies ani měřicí nástroje. Vložená mapa a formulář se řídí zásadami svých provozovatelů.</p>
+
+      <h2>Vaše práva</h2>
+      <p>Máte právo na přístup k údajům, jejich opravu či výmaz, omezení zpracování, odvolání souhlasu a podání stížnosti u Úřadu pro ochranu osobních údajů (<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>). Stačí nám napsat na <a href="mailto:turistikazebrak@email.cz">turistikazebrak@email.cz</a>.</p>
+    </section>
+  </main>
+
+  <!-- ============ PATIČKA (údaje se vyplňují v assets/js/udaje.js) ============ -->
+  <footer class="paticka" id="paticka"></footer>
+
+  <script src="assets/js/udaje.js"></script>
+  <script src="assets/js/efekty.js"></script>
+</body>
+</html>

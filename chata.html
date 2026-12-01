@@ -60,7 +60,7 @@
     <section class="list list--rabu" id="o-rabu">
       <h2 class="nadpis">O Rábu</h2>
       <p class="odstavec">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Mauris tincidunt sem sed arcu. Aenean vel massa quis mauris vehicula lacinia. Praesent vitae arcu tempor neque lacinia pretium. Mauris metus. Fusce aliquam</p>
-      <a class="pilulka" href="#vybaveni">Chci vědět víc</a>
+      <a class="tl-velke tl-velke--svetle pilulka" href="#vybaveni">Chci vědět víc</a>
       <figure class="foto">
         <img src="assets/img/o-rabu.jpg" alt="Děti s vedoucím nad mapou" loading="lazy" width="1235" height="1050">
       </figure>
@@ -117,24 +117,7 @@
       <h2 class="nadpis">Rezervace</h2>
       <p class="odstavec">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Mauris tincidunt sem sed arcu. Aenean vel massa quis mauris vehicula lacinia. Praesent vitae arcu tempor neque lacinia pretium. Mauris metus. Fusce aliquam</p>
 
-      <div class="kontakty">
-        <div class="kontakt">
-          <span class="kontakt__foto" aria-hidden="true"></span>
-          <div class="kontakt__text">
-            <h3 class="titulek">Tomáš Černý</h3>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </div>
-        <div class="kontakt">
-          <span class="kontakt__foto" aria-hidden="true"></span>
-          <div class="kontakt__text">
-            <h3 class="titulek">Tomáš Černý</h3>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </div>
-      </div>
+      <div class="kontakty" data-vedouci="tomas,bubu" data-sablona="kontakt" data-bez-role><!-- vyplňuje se v assets/js/udaje.js --></div>
 
       <div class="kalendar" aria-label="Kalendář obsazenosti">
         <p class="kalendar__mesic" id="kalMesic" aria-live="polite"></p>
@@ -159,6 +142,9 @@
     </section>
 
   </main>
+
+  <!-- ============ PATIČKA (údaje se vyplňují v assets/js/udaje.js) ============ -->
+  <footer class="paticka" id="paticka"></footer>
 
   <!-- půdorysy (souřadnice z návrhu) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -249,6 +235,7 @@
   </svg>
 
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/udaje.js"></script>
   <script src="assets/js/efekty.js"></script>
   <script src="assets/js/galerie.js"></script>
   <script src="assets/js/kalendar.js"></script>

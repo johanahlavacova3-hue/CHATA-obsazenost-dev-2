@@ -33,7 +33,7 @@
     <!-- ============ 1. POUTNÍCI ============ -->
     <section class="list list--hero" id="uvod" data-hlavicka="oranz">
       <h1 class="hero__nazev"><img src="assets/img/uvod/poutnici.svg" alt="Poutníci" width="1720" height="710"></h1>
-      <p class="hero__pod">Nejlepší turistický oddíl</p>
+      <p class="hero__pod"><span class="znacka" aria-hidden="true"></span><span class="hero__razitko">Nejlepší</span> turistický oddíl<span class="znacka" aria-hidden="true"></span></p>
     </section>
 
     <!-- ============ 2. MÁKÁME NA TOM ============ -->
@@ -49,93 +49,14 @@
     <section class="list list--vedouci" id="vedouci">
       <h2 class="nadpis">Naši vedoucí</h2>
       <p class="odstavec">Potřebujete poradit? Chcete nám něco sdělit? Neváhejte se na nás obrátit!</p>
-      <ul class="vedouci-seznam">
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/01.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__prezdivka">Bubu</p>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/02.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/03.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/04.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/05.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/06.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/07.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/08.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-        <li class="vedouci">
-          <span class="vedouci__foto"><img src="assets/img/vedouci/09.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
-          <div class="vedouci__text">
-            <h3 class="titulek">Bubu Collins</h3>
-            <p class="vedouci__role">Hlavní vedoucí</p>
-            <a href="tel:+420333444555">+ 420 333 444 555</a>
-            <a href="mailto:turistika@zebrak.cz">turistika@zebrak.cz</a>
-          </div>
-        </li>
-      </ul>
+      <ul class="vedouci-seznam" data-vedouci="vsichni"><!-- vyplňuje se v assets/js/udaje.js --></ul>
     </section>
   </main>
 
+  <!-- ============ PATIČKA (údaje se vyplňují v assets/js/udaje.js) ============ -->
+  <footer class="paticka" id="paticka"></footer>
+
+  <script src="assets/js/udaje.js"></script>
   <script src="assets/js/efekty.js"></script>
 </body>
 </html>
