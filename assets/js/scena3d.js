@@ -405,7 +405,10 @@ async function start() {
     scena.add(snih);
 
     let posledni = 0;
+    zarovka.visible = snih.visible = false;
     vanoce = {
+      aktivni: false,
+      zapni(ano) { this.aktivni = ano; zarovka.visible = snih.visible = ano; },
       krok(t) {
         const dt = posledni ? Math.min(0.05, (t - posledni) / 1000) : 0; posledni = t;
         const s = t / 1000, p = sg.attributes.position.array, dno = CH.podlaha - 8;
@@ -490,7 +493,7 @@ async function start() {
     const den = smooth(-0.1, 0.08, sinE), nizko = 1 - smooth(0.05, 0.35, sinE);
     const mes = d.getMonth();
     const sezona = sezonaZ(d);
-    const sn = (testStav.sezona ? testStav.sezona === 'zima' : vanoce ? true : (pevnySnih ?? pocasi.snih ?? ((mes === 11 && d.getDate() >= 15) || mes <= 1))) ? 1 : 0;
+    const sn = (testStav.sezona ? testStav.sezona === 'zima' : (pevnySnih ?? pocasi.snih ?? ((mes === 11 && d.getDate() >= 15) || mes <= 1))) ? 1 : 0;
 
     // slunce: ve dne skutečný směr, v noci „měsíc“ z druhé strany, slabě a do modra
     const vyska = den > 0.02 ? Math.max(sinE, 0.12) : 0.6;
@@ -512,7 +515,8 @@ async function start() {
     snehoveMat.forEach((m) => m !== korunaMat && m.userData.barva && m.color.copy(m.userData.barva).lerp(C(BARVY.snih), sn * 0.85));
 
     const tma = 1 - den;
-    if (vanoce) vanoce.den = den;
+    // Vánoce = zimní noc: světýlka a sněžení jen v zimě a za tmy
+    if (vanoce) { vanoce.den = den; vanoce.zapni(sezona === 'zima' && den < 0.35); }
     okna.forEach((m) => (m.emissiveIntensity = 0.3 + tma * 6));
     interier.forEach((s) => (s.intensity = tma * 22));
     zare.strength = 0.12 + tma * 0.75;
@@ -526,7 +530,7 @@ async function start() {
 
     const hod = d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit', timeZone: pevnyCas ? undefined : 'Europe/Prague' });
     const doba = den < 0.15 ? 'noc' : nizko > 0.6 ? (d.getHours() < 12 ? 'svítání' : 'soumrak') : 'den';
-    stav.textContent = `U chaty ${hod} · ${doba}${sn ? ' · sníh' : ''}${vanoce ? ' · Vánoce' : ''}`;
+    stav.textContent = `U chaty ${hod} · ${doba}${sn ? ' · sníh' : ''}${vanoce && vanoce.aktivni ? ' · Vánoce' : ''}`;
     prekresli();
   }
   if (CFG.POCASI && !pevnyCas) {
@@ -601,10 +605,10 @@ async function start() {
       pouzij({ cil: a.cil.clone().lerp(b.cil, k), r: a.r + (b.r - a.r) * k + zvedni, phi: a.phi + (b.phi - a.phi) * k, theta: a.theta + (b.theta - a.theta) * k });
       if (k >= 1) let_ = null;
     }
-    if (vanoce && plynule) vanoce.krok(t);
+    if (vanoce && vanoce.aktivni && plynule) vanoce.krok(t);
     ovl.update();
     composer.render();
-    if (let_ || tahani || (vanoce && plynule)) requestAnimationFrame(snimek); else bezi = false;
+    if (let_ || tahani || (vanoce && vanoce.aktivni && plynule)) requestAnimationFrame(snimek); else bezi = false;
   }
   function velikost() {
     const w = box.clientWidth, h = box.clientHeight;
