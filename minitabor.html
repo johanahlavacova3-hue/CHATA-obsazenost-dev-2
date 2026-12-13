@@ -8,6 +8,9 @@
 
   <!-- Písma z Adobe Fonts (projekt msh8cqt): gamay, gamay-condensed, cheesecake.
        V nastavení projektu na fonts.adobe.com musí být Character set „All Characters“ (kvůli ř, ě, č, š, ž). -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" id="favicon" type="image/svg+xml" href="assets/img/favicon/strom.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon/strom-180.png">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/msh8cqt.css">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -16,16 +19,16 @@
 
   <!-- ============ HLAVIČKA ============ -->
   <header class="hlavicka">
-    <a class="logo" href="index.html" aria-label="Poutníci – úvod">Poutníci</a>
+    <a class="logo" href="./" aria-label="Poutníci – úvod">Poutníci</a>
 
     <button class="menu-tl" type="button" aria-expanded="false" aria-controls="menu">
       <span class="skryte">Menu</span><span class="menu-tl__car" aria-hidden="true"></span>
     </button>
 
     <nav class="menu" id="menu" aria-label="Hlavní menu">
-      <a class="menu__kontakty" href="index.html#vedouci">Kontakty</a>
-      <a class="menu__minitabor" href="minitabor.html" aria-current="page">Minitábor</a>
-      <a class="menu__chata" href="chata.html">Chata</a>
+      <a class="menu__kontakty" href="./#kontakty">Kontakty</a>
+      <a class="menu__minitabor" href="minitabor" aria-current="page">Minitábor</a>
+      <a class="menu__chata" href="chata">Chata</a>
     </nav>
   </header>
 
@@ -35,12 +38,15 @@
       <p class="odpocet__uz" id="odpocetNad">Už jen</p>
       <p class="odpocet__cislo" id="odpocetCislo"><span class="odpocet__vnitrek"><span id="odpocetDni">352</span>&nbsp;<span id="odpocetSlovo">dní</span></span></p>
       <p class="odpocet__do" id="odpocetPod">do Minitábora</p>
+      <a class="tl-velke tl-velke--decentni odpocet__predbezne" href="#nezavazne">Rovnou na předběžné přihlášky</a>
     </section>
 
     <!-- ============ 2. O MINITÁBOŘE ============ -->
     <section class="list list--omin" id="o-minitabore">
       <h1 class="nadpis">O minitáboře</h1>
-      <p class="odstavec">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Mauris tincidunt sem sed arcu. Aenean vel massa quis mauris vehicula lacinia. Praesent vitae arcu tempor neque lacinia pretium. Mauris metus. Fusce aliquam</p>
+      <p class="odstavec">Od roku 2017 pořádáme každoročně na bývalé táborové základně u města Rabštejn nad Střelou Minitábor - vícedenní výpravu, která se podobá provedením táboru, ale je komornější a přednostně pro oddílové děti. Děti se řídí táborovým režimem dne, hrají hry a pomáhají s prací okolo života v táboře - (štípání dříví, výroba táborových staveb, hlídání ohně, společné vaření, ...). Kromě her a práce na děti čekají i výlety po okolí, doprovodný tematický program podkreslený sérií zábavných scének. Každý večer, pokud počasí dovolí, posedíme u ohně s kytarou a určitě si vyzkoušíme spaní „pod širákem“.
+
+</p>
       <ul class="info">
         <li class="info__polozka info__polozka--misto"><img class="ikona" src="assets/img/ikony/misto.svg" alt=""><div>
           <h3 class="titulek">Místo</h3>
@@ -52,11 +58,11 @@
         </div></li>
         <li class="info__polozka info__polozka--termin"><img class="ikona" src="assets/img/ikony/termin.svg" alt=""><div>
           <h3 class="titulek">Termín</h3>
-          <p class="maly-text" id="terminText">31. července – 8. srpna 2027</p>
+          <p class="maly-text" id="terminText">Minitábor se koná obvykle na přelomu července a srpna a trvá 9 dní (od soboty do následující neděle)</p>
         </div></li>
         <li class="info__polozka info__polozka--cena"><img class="ikona" src="assets/img/ikony/cena.svg" alt=""><div>
           <h3 class="titulek">Cena</h3>
-          <p class="maly-text">3&nbsp;000&nbsp;Kč<br>Platí se do 1.&nbsp;června 2027</p>
+          <p class="maly-text">Cenu již několik let držíme na 3 000 Kč .<br>a snad to tak zvládneme i nadále</p>
           <p class="info__pozn">V případě jakýchkoliv potíží s termínem nás kontaktujte, něco vymyslíme.</p>
         </div></li>
       </ul>
@@ -82,9 +88,38 @@
 
     <!-- ============ 4. CHCI NA MINITÁBOR ============ -->
     <section class="list list--chci" id="prihlaska">
-      <h2 class="nadpis">Chci na minitábor</h2>
-      <p class="odstavec">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Mauris tincidunt sem sed arcu. Aenean vel massa quis mauris vehicula lacinia. Praesent vitae arcu tempor neque lacinia pretium. Mauris metus. Fusce aliquam</p>
-      <a class="tl-velke tl-velke--oranz" id="zavaznaOdkaz" href="#prihlaseni">Závazně se přihlásit</a>
+      <h2 class="nadpis">Chci na minitábor 2027</h2>
+      <p class="odstavec">I letos pro vás připravujeme Minitábor v&nbsp;termínu od 31.&nbsp;července do 8.&nbsp;srpna. Cena zůstává beze změny 3&nbsp;000&nbsp;Kč.</p>
+      <div class="terminy">
+        <h3 class="titulek">Důležité termíny</h3>
+        <ol class="terminy__seznam">
+          <li class="terminy__bod">
+            <span class="terminy__datum">15.&nbsp;1. <span class="terminy__nove">letos nově</span></span>
+            <p class="maly-text">Předběžné přihlášky<br>
+              <a class="info__odkaz" data-prihlaska href="https://forms.gle/EDHBgMK3LBi7hWQQ7" target="_blank" rel="noopener">Předběžně se přihlásit<svg class="info__sipka" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20M16 1.5 21 6l-5 4.5"/></svg></a></p>
+          </li>
+          <li class="terminy__bod">
+            <span class="terminy__datum">30.&nbsp;4.</span>
+            <p class="maly-text">Závazné přihlášky včetně zdravotní způsobilosti</p>
+          </li>
+          <li class="terminy__bod">
+            <span class="terminy__datum">30.&nbsp;6.</span>
+            <p class="maly-text">Platba</p>
+          </li>
+        </ol>
+      </div>
+      <ul class="info info--chci">
+        <li class="info__polozka info__polozka--termin"><img class="ikona" src="assets/img/ikony/termin.svg" alt=""><div>
+          <h3 class="titulek">Termín</h3>
+          <p class="maly-text" data-termin>31. července – 8. srpna 2027</p>
+        </div></li>
+        <li class="info__polozka info__polozka--cena"><img class="ikona" src="assets/img/ikony/cena.svg" alt=""><div>
+          <h3 class="titulek">Cena</h3>
+          <p class="maly-text">3&nbsp;000&nbsp;Kč<br>Platba do 30.&nbsp;června 2027</p>
+        </div></li>
+      </ul>
+      <!-- ZATÍM SKRYTO – závazné přihlášení (odkomentuj, až bude) -->
+      <!-- <a class="tl-velke tl-velke--oranz" id="zavaznaOdkaz" href="#prihlaseni">Závazně se přihlásit</a> -->
       <div class="stany" aria-hidden="true"><img class="stany__stany" src="assets/img/stany.svg" alt="" width="890" height="515"><svg class="stany__trava" viewBox="0 0 890 515" aria-hidden="true"><rect class="steblo" style="--i:0" x="749.2" y="272.3" width="14.9" height="41.1" transform="rotate(-14.0 756.6 292.8)"/><rect class="steblo" style="--i:1" x="19.1" y="275.6" width="14.9" height="41.0" transform="rotate(-14.0 26.5 296.1)"/><rect class="steblo" style="--i:2" x="263.3" y="325.6" width="14.8" height="41.0" transform="rotate(-14.0 270.7 346.1)"/><rect class="steblo" style="--i:3" x="750.5" y="347.9" width="13.8" height="35.8" transform="rotate(-33.7 757.4 365.8)"/><rect class="steblo" style="--i:4" x="20.4" y="351.2" width="13.7" height="35.8" transform="rotate(-33.7 27.2 369.1)"/><rect class="steblo" style="--i:5" x="859.3" y="355.9" width="13.8" height="41.0" transform="rotate(14.0 866.2 376.4)"/><rect class="steblo" style="--i:6" x="129.1" y="359.1" width="13.9" height="41.0" transform="rotate(14.0 136.1 379.6)"/><rect class="steblo" style="--i:7" x="204.7" y="375.6" width="14.8" height="41.1" transform="rotate(-14.0 212.1 396.2)"/><rect class="steblo" style="--i:8" x="499.2" y="404.4" width="14.8" height="41.1" transform="rotate(-14.0 506.6 425.0)"/><rect class="steblo" style="--i:9" x="779.2" y="409.2" width="13.9" height="41.0" transform="rotate(14.0 786.2 429.7)"/><rect class="steblo" style="--i:10" x="396.5" y="431.2" width="13.9" height="41.0" transform="rotate(14.0 403.4 451.7)"/><rect class="steblo" style="--i:11" x="205.9" y="451.2" width="13.9" height="35.8" transform="rotate(-33.7 212.9 469.1)"/><rect class="steblo" style="--i:12" x="550.5" y="455.2" width="13.8" height="35.9" transform="rotate(-33.7 557.4 473.1)"/><rect class="steblo" style="--i:13" x="314.7" y="459.2" width="13.8" height="41.0" transform="rotate(14.0 321.6 479.7)"/><rect class="steblo" style="--i:14" x="659.3" y="463.3" width="13.8" height="41.0" transform="rotate(14.0 666.2 483.8)"/></svg></div>
       <div class="pruh" aria-label="Přihlásit se můžete do 1. 4. 2027">
         <div class="pruh__pas" aria-hidden="true">
@@ -92,7 +127,7 @@
           <span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span><span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span><span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span><span>Přihlásit se můžete do 1.&nbsp;4.&nbsp;2027</span>
         </div>
       </div>
-      <div class="modra">
+      <div class="modra" id="nezavazne">
         <p class="modra__text">Ještě nevíte, jestli budete moct jet? Budeme vám držet místo!<br>Nezávazně se přihlaste už za 3&nbsp;min! Pomocí QR, nebo odkazem níže</p>
         <a class="tl-velke tl-velke--bile" id="prihlaskaOdkaz" href="https://forms.gle/EDHBgMK3LBi7hWQQ7" target="_blank" rel="noopener">Nezávazně se přihlásit</a>
         <div class="qr-ram"><div class="qr" id="qr" role="img" aria-label="QR kód s odkazem na nezávaznou přihlášku"></div></div>
@@ -100,6 +135,7 @@
     </section>
 
     <!-- ============ 5. PŘIHLÁŠENÍ – 4 KROKY ============ -->
+    <!-- ZATÍM SKRYTO – závazné přihlášení (4 kroky). Až bude, smaž tento řádek a koncovou značku komentáře pod sekcí.
     <section class="list list--kroky" id="prihlaseni">
       <h2 class="nadpis">Přihlášení na<br>minitábor</h2>
       <ol class="kroky">
@@ -112,7 +148,7 @@
         <li class="krok krok--2">
           <span class="krok__cislo" aria-hidden="true">2</span>
           <h3 class="titulek">Pošlete nám dokumenty</h3>
-          <p class="maly-text">Buď přineste na oddíl, nebo pošlete na mail : <a href="mailto:turistikazebrak@email.cz">turistikazebrak@email.cz</a></p>
+          <p class="maly-text">Buď přineste na oddíl, nebo pošlete na mail : <a href="mailto:turistika.zebrak@seznam.cz">turistika.zebrak@seznam.cz</a></p>
           <p class="krok__datum">Do 1.&nbsp;4.&nbsp;2027</p>
         </li>
         <li class="krok krok--3">
@@ -130,18 +166,19 @@
         </li>
       </ol>
     </section>
+    -->
 
     <!-- ============ 6. KONTAKTY ============ -->
     <section class="list list--kontakty" id="kontakty">
       <h2 class="nadpis">Kontakty</h2>
       <p class="odstavec">Potřebujete poradit? Chcete nám něco sdělit? Neváhejte se na nás obrátit!</p>
-      <div class="kontakty" data-vedouci="tomas,bubu" data-sablona="kontakt"><!-- vyplňuje se v assets/js/udaje.js --></div>
+      <div class="kontakty" data-vedouci="feke, bara, david, joza" data-sablona="kontakt" data-funkce="funkceMinitabor"><!-- vyplňuje se v assets/js/udaje.js --></div>
       <div class="mapa">
         <iframe id="mapaRam" title="Místo Minitábora na mapě" loading="lazy" src="https://frame.mapy.cz/turisticka?x=13.2833231&amp;y=50.0531928&amp;z=15&amp;source=coor&amp;id=13.2833231%2C50.0531928"></iframe>
       </div>
       <div class="oddil">
-        <h3 class="titulek">Oddíl</h3>
-        <p class="maly-text">Každý pátek od 16.00–17.30 HOD.<br>Vápenice 56, Žebrák</p>
+        <h3 class="titulek">Rabštejn nad Střelou</h3>
+        <p class="maly-text">U Nučického mlýna.<br>50.0532500N, 13.2833700E</p>
       </div>
     </section>
   </main>

@@ -8,6 +8,9 @@
 
   <!-- Písma z Adobe Fonts (projekt msh8cqt): gamay, gamay-condensed, cheesecake.
        V nastavení projektu na fonts.adobe.com musí být Character set „All Characters“ (kvůli ř, ě, č, š, ž). -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" id="favicon" type="image/svg+xml" href="assets/img/favicon/strom.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon/strom-180.png">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/msh8cqt.css">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -22,16 +25,16 @@
 
   <!-- ============ HLAVIČKA ============ -->
   <header class="hlavicka">
-    <a class="logo" href="index.html" aria-label="Poutníci – úvod">Poutníci</a>
+    <a class="logo" href="./" aria-label="Poutníci – úvod">Poutníci</a>
 
     <button class="menu-tl" type="button" aria-expanded="false" aria-controls="menu">
       <span class="skryte">Menu</span><span class="menu-tl__car" aria-hidden="true"></span>
     </button>
 
     <nav class="menu" id="menu" aria-label="Hlavní menu">
-      <a class="menu__kontakty" href="index.html#vedouci">Kontakty</a>
-      <a class="menu__minitabor" href="minitabor.html">Minitábor</a>
-      <a class="menu__chata" href="chata.html" aria-current="page">Chata</a>
+      <a class="menu__kontakty" href="./#kontakty">Kontakty</a>
+      <a class="menu__minitabor" href="minitabor">Minitábor</a>
+      <a class="menu__chata" href="chata" aria-current="page">Chata</a>
     </nav>
   </header>
 
@@ -117,7 +120,7 @@
       <h2 class="nadpis">Rezervace</h2>
       <p class="odstavec">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Mauris tincidunt sem sed arcu. Aenean vel massa quis mauris vehicula lacinia. Praesent vitae arcu tempor neque lacinia pretium. Mauris metus. Fusce aliquam</p>
 
-      <div class="kontakty" data-vedouci="tomas,bubu" data-sablona="kontakt" data-bez-role><!-- vyplňuje se v assets/js/udaje.js --></div>
+      <div class="kontakty" data-vedouci="feke, joza" data-sablona="kontakt" data-bez-role><!-- vyplňuje se v assets/js/udaje.js --></div>
 
       <div class="kalendar" aria-label="Kalendář obsazenosti">
         <p class="kalendar__mesic" id="kalMesic" aria-live="polite"></p>

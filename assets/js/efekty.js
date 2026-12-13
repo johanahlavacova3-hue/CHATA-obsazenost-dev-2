@@ -4,11 +4,18 @@
 (function () {
   'use strict';
 
+  /* po načtení (i po obnovení stránky) začít nahoře – Safari jinak vrací starou pozici a horní nápisy pak schová lišta */
+  if (!location.hash && 'scrollRestoration' in history) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
+
   /* ---- vedoucí a patička z assets/js/udaje.js (vyplňuje se jen tam) ---- */
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var telHref = function (t) { return 'tel:' + String(t).replace(/[^\d+]/g, ''); };
+  // fotka: co je v udaje.js u „foto“; když tam není (nebo soubor chybí), zkusí se assets/img/vedouci/<id>.jpg
   var foto = function (v, trida) {
-    return '<span class="' + trida + ' ramecek">' + (v.foto ? '<img src="' + esc(v.foto) + '" alt="' + esc(v.jmeno) + '" loading="lazy" onerror="this.remove()">' : '') + '</span>';
+    var zaloha = v.id ? 'assets/img/vedouci/' + v.id + '.jpg' : '';
+    var src = v.foto || zaloha;
+    var zalohaJs = zaloha && zaloha !== src ? "if(!this.dataset.z){this.dataset.z=1;this.src='" + esc(zaloha) + "';return}" : '';
+    return '<span class="' + trida + ' ramecek">' + (src ? '<img src="' + esc(src) + '" alt="' + esc(v.jmeno) + '" loading="lazy" onerror="' + zalohaJs + 'this.remove()">' : '') + '</span>';
   };
   var seznam = window.VEDOUCI || [];
   Array.prototype.forEach.call(document.querySelectorAll('[data-vedouci]'), function (kam) {
@@ -17,12 +24,14 @@
       id = id.trim(); return seznam.filter(function (v) { return v.id === id; })[0];
     }).filter(Boolean);
     var sRoli = !kam.hasAttribute('data-bez-role');
+    var polePole = kam.getAttribute('data-funkce');   // např. data-funkce="funkceMinitabor" = funkce ze zvláštního sloupce
+    var funkce = function (v) { return (polePole && v[polePole]) || v.role; };
     kam.innerHTML = vyber.map(function (v) {
       var kontakt = (v.tel ? '<a href="' + telHref(v.tel) + '">' + esc(v.tel.replace(/^\+/, '+ ')) + '</a>' : '') +
                     (v.mail ? '<a href="mailto:' + esc(v.mail) + '">' + esc(v.mail) + '</a>' : '');
       if (kam.getAttribute('data-sablona') === 'kontakt') {
         return '<div class="kontakt">' + foto(v, 'kontakt__foto') + '<div class="kontakt__text"><h3 class="titulek">' + esc(v.jmeno) + '</h3>' +
-          (sRoli && v.role ? '<p class="kontakt__role">' + esc(v.role) + '</p>' : '') + kontakt + '</div></div>';
+          (sRoli && funkce(v) ? '<p class="kontakt__role">' + esc(funkce(v)) + '</p>' : '') + kontakt + '</div></div>';
       }
       return '<li class="vedouci">' + foto(v, 'vedouci__foto') + '<div class="vedouci__text"><h3 class="titulek">' + esc(v.jmeno) + '</h3>' +
         (v.prezdivka ? '<p class="vedouci__prezdivka">' + esc(v.prezdivka) + '</p>' : '') +
@@ -32,18 +41,24 @@
 
   var pat = document.getElementById('paticka'), O = window.ODDIL;
   if (pat && O) {
+    // odkazy v patičce = stejné stránky jako v menu (co není v menu, není ani tady)
+    var odkazy = Array.prototype.map.call(document.querySelectorAll('.menu a'), function (a) {
+      return '<p><a href="' + esc(a.getAttribute('href')) + '">' + esc(a.textContent.trim()) + '</a></p>';
+    }).join('');
     var r = function (t, pre) { return t ? '<p>' + (pre || '') + esc(t) + '</p>' : ''; };
     pat.innerHTML =
       '<div class="paticka__obsah">' +
-        '<div class="paticka__sl paticka__sl--logo"><a class="paticka__logo" href="index.html">' + esc(O.nazev) + '</a>' + r(O.podtitul) + '</div>' +
-        '<div class="paticka__sl"><h2 class="paticka__nadpis">Provozovatel</h2>' + r(O.provozovatel) + r(O.sidlo) + r(O.ico, 'IČO: ') + r(O.rejstrik) + r(O.ucet, 'Účet: ') + '</div>' +
+        '<div class="paticka__sl paticka__sl--logo"><a class="paticka__logo" href="./">' + esc(O.nazev) + '</a>' + r(O.podtitul) + '</div>' +
+        '<div class="paticka__sl"><h2 class="paticka__nadpis">Provozovatel</h2>' + r(O.provozovatel) + r(O.sidlo) + r(O.ico, 'IČO: ') + r(O.datovka, 'Datová schránka: ') + r(O.rejstrik) + r(O.ucet, 'Účet: ') + '</div>' +
         '<div class="paticka__sl"><h2 class="paticka__nadpis">Kontakt</h2>' +
           (O.mail ? '<p><a href="mailto:' + esc(O.mail) + '">' + esc(O.mail) + '</a></p>' : '') +
           (O.tel ? '<p><a href="' + telHref(O.tel) + '">' + esc(O.tel.replace(/^\+/, '+ ')) + '</a></p>' : '') +
-          r(O.schuzky) + r(O.klubovna) + '</div>' +
+          r(O.schuzky) + r(O.klubovna) +
+          (O.facebook ? '<p><a class="paticka__fb" href="' + esc(O.facebook) + '" target="_blank" rel="noopener">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>' +
+            'Facebook</a></p>' : '') + '</div>' +
         '<nav class="paticka__sl" aria-label="Odkazy v patičce"><h2 class="paticka__nadpis">Stránky</h2>' +
-          '<p><a href="chata.html">Chata</a></p><p><a href="minitabor.html">Minitábor</a></p><p><a href="index.html#vedouci">Kontakty</a></p>' +
-          '<p><a href="ochrana-udaju.html">Ochrana osobních údajů</a></p></nav>' +
+          odkazy + '<p><a href="ochrana-udaju">Ochrana osobních údajů</a></p></nav>' +
       '</div>' +
       '<div class="paticka__spodek"><p>© <span id="rok"></span> ' + esc(O.nazev) + ' · ' + esc(O.provozovatel) + '</p>' +
       '<p>Web nepoužívá vlastní cookies. Vložená mapa (Mapy.cz) a přihláška (Google Formuláře) se řídí zásadami svých provozovatelů.</p></div>';
@@ -94,6 +109,49 @@
     window.addEventListener('scroll', barvaHlavicky, { passive: true });
     window.addEventListener('resize', barvaHlavicky);
     barvaHlavicky();
+  }
+
+  /* prvky jemně uhýbají kurzoru (Poutníci na úvodu, odpočet na Minitáboru) – tvar zůstává */
+  var uhybej = function (prvky, maxPx, meritko) {
+    if (!prvky.length || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+    var stredy = [], mx = null, my = null, ceka = false;
+    var zmer = function () {
+      prvky.forEach(function (p) { p.style.translate = ''; });
+      stredy = prvky.map(function (p) { var r = p.getBoundingClientRect(); return [r.left + r.width / 2 + scrollX, r.top + r.height / 2 + scrollY]; });
+    };
+    var kresli = function () {
+      ceka = false;
+      var m = meritko ? meritko() : 1;
+      prvky.forEach(function (p, i) {
+        if (mx === null) { p.style.translate = ''; return; }
+        var dx = stredy[i][0] - mx, dy = stredy[i][1] - my, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var sila = maxPx * Math.exp(-d / 260);
+        p.style.translate = (dx / d * sila * m).toFixed(1) + 'px ' + (dy / d * sila * m).toFixed(1) + 'px';
+      });
+    };
+    var plan = function () { if (!ceka) { ceka = true; requestAnimationFrame(kresli); } };
+    zmer();
+    window.addEventListener('resize', zmer);
+    window.addEventListener('load', function () { setTimeout(zmer, 1600); });   // až doběhnou úvodní animace
+    document.addEventListener('mousemove', function (ev) { mx = ev.pageX; my = ev.pageY; plan(); }, { passive: true });
+    document.addEventListener('mouseleave', function () { mx = null; plan(); });
+  };
+  var nazev = document.querySelector('.hero__nazev svg');
+  if (nazev) uhybej(Array.prototype.slice.call(nazev.querySelectorAll('.pis, .tec')), 12, function () { return 1720 / nazev.getBoundingClientRect().width; });
+  uhybej(['odpocetNad', 'odpocetDni', 'odpocetSlovo', 'odpocetPod'].map(function (id) { return document.getElementById(id); }).filter(Boolean), 9);
+
+  /* favikona stromečku: houpe se ve větru (Firefox to umí sám z SVG, Chrome přes snímky) */
+  var fav = document.getElementById('favicon');
+  if (fav && /Chrome|Edg/.test(navigator.userAgent) && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    var tmava = window.matchMedia('(prefers-color-scheme: dark)').matches ? '%23F2EFE5' : '%23111';
+    var snimky = [];
+    for (var k = 0; k < 16; k++) {
+      var uhel = (4 * Math.sin(k / 16 * 2 * Math.PI)).toFixed(2);
+      snimky.push("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath transform='rotate(" + uhel +
+        " 32 61)' fill='" + tmava + "' d='M32 4 L46 27 L41 27 L56 50 L36 50 L36 61 L28 61 L28 50 L8 50 L23 27 L18 27 Z'/%3E%3C/svg%3E");
+    }
+    var snimek = 0;
+    setInterval(function () { if (!document.hidden) { fav.href = snimky[snimek = (snimek + 1) % 16]; } }, 150);
   }
 
   var rok = document.getElementById('rok');

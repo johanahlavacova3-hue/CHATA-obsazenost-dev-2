@@ -22,8 +22,8 @@
 
   // termín v textu podle nastavení
   var mes = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
-  var t = el('terminText');
-  if (t) t.textContent = start.getDate() + '. ' + mes[start.getMonth()] + ' – ' + konec.getDate() + '. ' + mes[konec.getMonth()] + ' ' + konec.getFullYear();
+  var terminTxt = start.getDate() + '. ' + mes[start.getMonth()] + ' – ' + konec.getDate() + '. ' + mes[konec.getMonth()] + ' ' + konec.getFullYear();
+  Array.prototype.forEach.call(document.querySelectorAll('#terminText, [data-termin]'), function (t) { t.textContent = terminTxt; });
   if (el('odkazMapy') && C.MAPY_URL) el('odkazMapy').href = C.MAPY_URL;
   if (el('zavaznaOdkaz') && C.ZAVAZNA_URL) {
     el('zavaznaOdkaz').href = C.ZAVAZNA_URL;
@@ -44,7 +44,11 @@
     var pc = window.innerWidth >= 1100, u = sirkaOkna / 1920;
     var cilovaVyska = pc ? 560 * u : window.innerWidth * 0.5;      // ať náhradní (vyšší) písmo nepřeteče do textu nad a pod
     obal.style.fontSize = '100px';
+    // měří se vždy s konečným číslem (ne s „0“ z dopočítávání), jinak by číslo po dopočítání bylo moc velké
+    var ted = cislo.textContent;
+    if (cil !== null) cislo.textContent = String(cil);
     var r = vnitrek.getBoundingClientRect();
+    cislo.textContent = ted;
     var w = r.width || 1, h = r.height || 1;
     obal.style.fontSize = Math.min(100 * cilova / w, 100 * cilovaVyska / h) + 'px';
   }
@@ -74,6 +78,7 @@
   var odkaz = el('prihlaskaOdkaz'), qr = el('qr');
   if (C.PRIHLASKA_URL) {
     odkaz.href = C.PRIHLASKA_URL; odkaz.target = '_blank'; odkaz.rel = 'noopener';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-prihlaska]'), function (a) { a.href = C.PRIHLASKA_URL; });
     var kresli = function () {
       if (typeof window.qrcode !== 'function') return;
       var q = window.qrcode(0, 'M'); q.addData(C.PRIHLASKA_URL); q.make();
