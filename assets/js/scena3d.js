@@ -328,6 +328,104 @@ async function start() {
     var korunyMesh = ko;
   }
 
+  /* ================= Vánoce: světýlka na stromech u chaty a sněžení ================= */
+  // zapíná se v config.js (SCENA.VANOCE: true/false); když tam není, svítí samo od 1. 12. do 6. 1.
+  const dnes = new Date();
+  const VANOCE = CFG.VANOCE ?? (dnes.getMonth() === 11 || (dnes.getMonth() === 0 && dnes.getDate() <= 6));
+  let vanoce = null;
+  if (VANOCE) {
+    const BAREVKY = [0xffb347, 0xff3b30, 0xffd84a, 0x4cd964, 0x5ac8fa, 0xff8ad8];
+    const body = [];
+    // všechny stromy: světýlka ve spirále po koruně
+    data.stromy.forEach(([x, z, r, y0, y1]) => {
+      const ry = (y1 - y0) / 2, cy = y0 + ry, n = Math.round((slabe ? 0.6 : 1) * (50 + r * 18)), otacky = 5.5;
+      for (let i = 0; i < n; i++) {
+        const t = i / (n - 1), y = cy + ry * (0.8 - 1.5 * t);
+        const q = (y - cy) / ry, rr = r * 1.08 * Math.sqrt(Math.max(0.12, 1 - q * q));
+        const a = t * otacky * Math.PI * 2 + x;
+        body.push([x + Math.cos(a) * rr, y, z + Math.sin(a) * rr]);
+      }
+    });
+    // chata: světelné řetězy po okapech, hřebeni a štítech střechy
+    {
+      const v = new THREE.Vector3(), pts = [];
+      strechaMeshe.forEach((m) => {
+        const pos = m.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) pts.push(v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).clone());
+      });
+      if (pts.length) {
+        const bb = new THREE.Box3().setFromPoints(pts), lo = bb.min, hi = bb.max;
+        const hrebenX = (() => {   // hřeben vede po delší straně střechy
+          const top = pts.filter((q) => q.y > hi.y - 0.15);
+          const b2 = new THREE.Box3().setFromPoints(top), sz = b2.getSize(new THREE.Vector3());
+          return sz.x >= sz.z;
+        })();
+        const k = 0.12;   // řetěz kousek nad plechem
+        const usek = (A, B) => {
+          const d = A.distanceTo(B), n = Math.max(2, Math.round(d / 0.38));
+          for (let i = 0; i < n; i++) { const P = A.clone().lerp(B, i / n); body.push([P.x, P.y + k, P.z]); }
+        };
+        const V = (x, y, z) => new THREE.Vector3(x, y, z);
+        if (hrebenX) {
+          const zc = (lo.z + hi.z) / 2;
+          [lo.x, hi.x].forEach((x) => { usek(V(x, lo.y, lo.z), V(x, hi.y, zc)); usek(V(x, hi.y, zc), V(x, lo.y, hi.z)); });
+          usek(V(lo.x, lo.y, lo.z), V(hi.x, lo.y, lo.z)); usek(V(lo.x, lo.y, hi.z), V(hi.x, lo.y, hi.z)); usek(V(lo.x, hi.y, zc), V(hi.x, hi.y, zc));
+        } else {
+          const xc = (lo.x + hi.x) / 2;
+          [lo.z, hi.z].forEach((z) => { usek(V(lo.x, lo.y, z), V(xc, hi.y, z)); usek(V(xc, hi.y, z), V(hi.x, lo.y, z)); });
+          usek(V(lo.x, lo.y, lo.z), V(lo.x, lo.y, hi.z)); usek(V(hi.x, lo.y, lo.z), V(hi.x, lo.y, hi.z)); usek(V(xc, hi.y, lo.z), V(xc, hi.y, hi.z));
+        }
+      }
+    }
+    const zarovka = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 8, 6), new THREE.MeshBasicMaterial({ toneMapped: false, clippingPlanes: [rezRovina] }), body.length);
+    zarovka.frustumCulled = false;
+    const m4 = new THREE.Matrix4(), zaklad = [];
+    body.forEach(([x, y, z], i) => {
+      m4.makeTranslation(x, y, z); zarovka.setMatrixAt(i, m4);
+      const c = C(BAREVKY[i % BAREVKY.length]); zaklad.push(c); zarovka.setColorAt(i, c);
+    });
+    scena.add(zarovka);
+
+    // sněžení: vločky padají kolem chaty a pomalu se vlní
+    const N = slabe ? 900 : 1800, OBL = 70, VYS = 36, vlocky = new Float32Array(N * 3), rychl = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      vlocky[i * 3] = stredChaty.x + (rnd() - 0.5) * OBL;
+      vlocky[i * 3 + 1] = CH.podlaha - 6 + rnd() * VYS;
+      vlocky[i * 3 + 2] = stredChaty.z + (rnd() - 0.5) * OBL;
+      rychl[i] = 0.8 + rnd() * 0.9;
+    }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(vlocky, 3));
+    const tecka = document.createElement('canvas'); tecka.width = tecka.height = 32;
+    const tc = tecka.getContext('2d'), gr = tc.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    tc.fillStyle = gr; tc.fillRect(0, 0, 32, 32);
+    const snih = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.32, map: new THREE.CanvasTexture(tecka), transparent: true, depthWrite: false, color: 0xffffff }));
+    snih.frustumCulled = false;
+    scena.add(snih);
+
+    let posledni = 0;
+    vanoce = {
+      krok(t) {
+        const dt = posledni ? Math.min(0.05, (t - posledni) / 1000) : 0; posledni = t;
+        const s = t / 1000, p = sg.attributes.position.array, dno = CH.podlaha - 8;
+        for (let i = 0; i < N; i++) {
+          p[i * 3 + 1] -= rychl[i] * dt;
+          p[i * 3] += Math.sin(s * 0.7 + i) * 0.25 * dt;
+          if (p[i * 3 + 1] < dno) p[i * 3 + 1] += VYS;
+        }
+        sg.attributes.position.needsUpdate = true;
+        const c = new THREE.Color();   // světýlka jemně pomrkávají
+        for (let i = 0; i < body.length; i++) {
+          const mrk = 0.5 + 0.5 * Math.sin(s * 2.2 + i * 1.7), d = vanoce.den ?? 0;
+          const jas = (1.6 + 1.4 * mrk) * (1 - d) + (0.85 + 0.25 * mrk) * d;   // ve dne syté barvy, v noci zářivé
+          zarovka.setColorAt(i, c.copy(zaklad[i]).multiplyScalar(jas));
+        }
+        zarovka.instanceColor.needsUpdate = true;
+      },
+    };
+  }
+
   /* ================= světla ================= */
   const hemi = new THREE.HemisphereLight(0xffffff, 0x6b5b48, 0.35);
   const slunce = new THREE.DirectionalLight(0xffffff, 2.4);
@@ -392,7 +490,7 @@ async function start() {
     const den = smooth(-0.1, 0.08, sinE), nizko = 1 - smooth(0.05, 0.35, sinE);
     const mes = d.getMonth();
     const sezona = sezonaZ(d);
-    const sn = (testStav.sezona ? testStav.sezona === 'zima' : (pevnySnih ?? pocasi.snih ?? ((mes === 11 && d.getDate() >= 15) || mes <= 1))) ? 1 : 0;
+    const sn = (testStav.sezona ? testStav.sezona === 'zima' : vanoce ? true : (pevnySnih ?? pocasi.snih ?? ((mes === 11 && d.getDate() >= 15) || mes <= 1))) ? 1 : 0;
 
     // slunce: ve dne skutečný směr, v noci „měsíc“ z druhé strany, slabě a do modra
     const vyska = den > 0.02 ? Math.max(sinE, 0.12) : 0.6;
@@ -414,6 +512,7 @@ async function start() {
     snehoveMat.forEach((m) => m !== korunaMat && m.userData.barva && m.color.copy(m.userData.barva).lerp(C(BARVY.snih), sn * 0.85));
 
     const tma = 1 - den;
+    if (vanoce) vanoce.den = den;
     okna.forEach((m) => (m.emissiveIntensity = 0.3 + tma * 6));
     interier.forEach((s) => (s.intensity = tma * 22));
     zare.strength = 0.12 + tma * 0.75;
@@ -427,7 +526,7 @@ async function start() {
 
     const hod = d.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit', timeZone: pevnyCas ? undefined : 'Europe/Prague' });
     const doba = den < 0.15 ? 'noc' : nizko > 0.6 ? (d.getHours() < 12 ? 'svítání' : 'soumrak') : 'den';
-    stav.textContent = `U chaty ${hod} · ${doba}${sn ? ' · sníh' : ''}`;
+    stav.textContent = `U chaty ${hod} · ${doba}${sn ? ' · sníh' : ''}${vanoce ? ' · Vánoce' : ''}`;
     prekresli();
   }
   if (CFG.POCASI && !pevnyCas) {
@@ -502,9 +601,10 @@ async function start() {
       pouzij({ cil: a.cil.clone().lerp(b.cil, k), r: a.r + (b.r - a.r) * k + zvedni, phi: a.phi + (b.phi - a.phi) * k, theta: a.theta + (b.theta - a.theta) * k });
       if (k >= 1) let_ = null;
     }
+    if (vanoce && plynule) vanoce.krok(t);
     ovl.update();
     composer.render();
-    if (let_ || tahani) requestAnimationFrame(snimek); else bezi = false;
+    if (let_ || tahani || (vanoce && plynule)) requestAnimationFrame(snimek); else bezi = false;
   }
   function velikost() {
     const w = box.clientWidth, h = box.clientHeight;

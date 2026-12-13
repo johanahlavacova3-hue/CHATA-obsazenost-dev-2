@@ -17,6 +17,7 @@ window.CHATA = {
     SEVER: 0,                      // otočení světových stran vůči modelu (stupně)
     GPS: [49.876, 13.897],         // poloha chaty – slunce a počasí
     POCASI: true,                  // sníh a mraky podle skutečného počasí (open-meteo.com)
+    VANOCE: true,                  // vánoční nálada: světýlka na stromech, sněžení (false = vypnout; smazat = samo 1. 12.–6. 1.)
   },
   GALERIE: [
     { src: 'assets/img/galerie/05-okno.jpg', popis: 'Výhled z okna chaty' },

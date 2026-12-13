@@ -143,7 +143,8 @@
   /* favikona stromečku: houpe se ve větru (Firefox to umí sám z SVG, Chrome přes snímky) */
   var fav = document.getElementById('favicon');
   if (fav && /Chrome|Edg/.test(navigator.userAgent) && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    var tmava = window.matchMedia('(prefers-color-scheme: dark)').matches ? '%23F2EFE5' : '%23111';
+    var vlastni = fav.getAttribute('data-barva');   // např. červený stromek na dev verzi
+    var tmava = vlastni ? encodeURIComponent(vlastni) : window.matchMedia('(prefers-color-scheme: dark)').matches ? '%23F2EFE5' : '%23111';
     var snimky = [];
     for (var k = 0; k < 16; k++) {
       var uhel = (4 * Math.sin(k / 16 * 2 * Math.PI)).toFixed(2);
