@@ -136,15 +136,22 @@
       '</article>';
   }
 
-  /* ================= SLIDER (aktuality.html) ================= */
+  /* ================= SLIDER (úvod, hned pod „Poutníci“) ================= */
   var slider = null;
+  // pevné slidy přímo v HTML (Makáme na tom!) zůstávají první, slidy z tabulky se přidají za ně
+  var pevne = elSlider ? Array.prototype.map.call(elSlider.querySelectorAll('[data-pevny]'), function (e) {
+    var k = e.cloneNode(true);
+    k.classList.remove('aktivni');
+    [k].concat(Array.prototype.slice.call(k.querySelectorAll('.odhal'))).forEach(function (x) { x.classList.remove('odhal', 'je-videt'); });
+    return { html: k.outerHTML, nazev: e.getAttribute('data-nazev') || 'Snímek' };
+  }) : [];
   function sestavSlider(aktuality) {
     var podpis = JSON.stringify(aktuality);
     if (slider && slider.podpis === podpis) return;
     var stary = slider ? slider.i : 0;
     if (slider) slider.zrus();
 
-    var n = aktuality.length;
+    var p = pevne.length, n = p + aktuality.length;
     var drz = elSlider.querySelector('.slider__snimky');
     var ovl = elSlider.querySelector('.slider__ovladani');
     if (!n) {
@@ -160,13 +167,15 @@
       slider = { podpis: podpis, i: 0, zrus: function () {} };
       return;
     }
-    drz.innerHTML = aktuality.map(function (a, i) { return slideHtml(a, i, n); }).join('');
+    drz.innerHTML = pevne.map(function (x) { return x.html; }).join('') +
+      aktuality.map(function (a, i) { return slideHtml(a, p + i, n); }).join('');
     vlozPily(drz);
     var snimky = drz.querySelectorAll('.slide');
     ovl.hidden = n < 2;
     var tecky = ovl.querySelector('.slider__tecky');
-    tecky.innerHTML = aktuality.map(function (a, i) {
-      return '<button class="slider__tecka" type="button" aria-label="Snímek ' + (i + 1) + ': ' + esc(a.nadpis) + '"></button>';
+    var nazvy = pevne.map(function (x) { return x.nazev; }).concat(aktuality.map(function (a) { return a.nadpis; }));
+    tecky.innerHTML = nazvy.map(function (t, i) {
+      return '<button class="slider__tecka" type="button" aria-label="Snímek ' + (i + 1) + ': ' + esc(t) + '"></button>';
     }).join('');
     var tlTecky = tecky.querySelectorAll('.slider__tecka');
 
@@ -270,7 +279,7 @@
     if (!a) {
       hero.innerHTML = slideHtml({ nadpis: 'Akce nenalezena', sablona: 'ikona', ikona: 'spendlik', barva: 'modra',
         text: 'Tuhle akci už jsme z webu stáhli, nebo je v odkazu překlep. Všechny novinky najdete v Aktualitách.',
-        tlacitka: [{}, { text: 'Aktuality', odkaz: 'aktuality' }] }, 0, 1, true);
+        tlacitka: [{}, { text: 'Aktuality', odkaz: './#aktuality' }] }, 0, 1, true);
       info.hidden = true;
       hero.setAttribute('data-hlavicka', 'modra');
     } else {

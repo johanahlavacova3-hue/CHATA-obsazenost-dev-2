@@ -1034,11 +1034,10 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
 .slide--fotka .slide__tl:hover { background: var(--namornicka); }
 .slide--fotka.slide--oranz .slide__tl:hover { background: var(--oranz-20); }
 
-.slide__obraz { order: -1; position: relative; color: var(--namornicka); }
-.slide__nazev { order: -2; }
+.slide__obraz { position: relative; color: var(--namornicka); }
 .slide--oranz .slide__obraz { color: var(--oranz-tmava); }
 .slide--zelena .slide__obraz { color: var(--zelena-tmava); }
-.slide__obraz--ikona { height: min(56vw, 340px); margin: 4px 0 6px; }
+.slide__obraz--ikona { height: min(56vw, 340px); margin: 10px 0 0; }
 .slide__obraz--pila { height: auto; aspect-ratio: 1195 / 875; margin: -8px -8px 0; }
 .slide__obraz--pila svg { display: block; width: 100%; height: auto; overflow: visible; }
 .slide__ikona { display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
@@ -1073,6 +1072,9 @@ button { font-family: inherit; font-size: inherit; line-height: inherit; color: 
   .slide__obraz--ikona { height: 360px; }
   .slide__text { grid-column: 1; grid-row: 2; }
   .slide__tlacitka { grid-column: 1; grid-row: 3; margin-top: 8px; }
+  .slide--makame .makame__nazev { grid-column: 1; grid-row: 1; margin-top: 20px; }
+  .slide--makame .makame__text { grid-column: 1; grid-row: 2; }
+  .slide--makame .makame__pila { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 }
 
 /* ---------- slider – počítač: plátno 1:1 ---------- */
