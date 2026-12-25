@@ -26,7 +26,7 @@
     </button>
 
     <nav class="menu" id="menu" aria-label="Hlavní menu">
-      <a class="menu__aktuality" href="aktuality">Aktuality</a>
+      <a class="menu__aktuality" href="./#aktuality">Aktuality</a>
       <a class="menu__vypravy" href="vypravy">Výpravy</a>
       <a class="menu__kontakty" href="./#kontakty">Kontakty</a>
       <a class="menu__minitabor" href="minitabor">Minitábor</a>
@@ -50,12 +50,26 @@
     </section>
 
     <!-- ============ 2. MÁKÁME NA TOM ============ -->
-    <section class="list list--makame" id="makame" data-hlavicka="modra">
-      <h2 class="makame__nazev"><img src="assets/img/uvod/makame.svg" alt="Makáme na tom!" width="515" height="335"></h2>
-      <p class="makame__text">Děláme si vlastní webovky! <br>Zatím máme pouze pár <br>stránek, ale připravujeme <br>další.</p>
-      <a class="tl-velke tl-velke--bile makame__tl makame__tl--1" href="chata">Chata</a>
-      <a class="tl-velke tl-velke--bile makame__tl makame__tl--2" href="minitabor">Minitábor</a>
-      <div class="makame__pila" aria-hidden="true"><img src="assets/img/uvod/pila-velka.svg" alt="" width="1195" height="875"></div>
+    <!-- ============ AKTUALITY – slider. 1. slide „Makáme na tom“ je pevně tady,
+         další slidy se doplní z Google Tabulky (assets/js/config-akce.js) ============ -->
+    <section class="list list--slider slider" id="aktuality" data-aktuality data-hlavicka="modra" data-barva="modra" data-sablona="ikona" aria-roledescription="carousel" aria-label="Aktuality" tabindex="-1">
+      <div class="slider__snimky" aria-live="polite">
+        <article class="slide slide--modra slide--ikona slide--makame aktivni" id="makame" data-pevny data-barva="modra" data-sablona="ikona" data-nazev="Makáme na tom!" role="group" aria-roledescription="snímek">
+          <h2 class="makame__nazev"><img src="assets/img/uvod/makame.svg" alt="Makáme na tom!" width="515" height="335"></h2>
+          <p class="makame__text">Děláme si vlastní webovky! <br>Zatím máme pouze pár <br>stránek, ale připravujeme <br>další.</p>
+          <div class="slide__tlacitka slide__tlacitka--2">
+            <a class="tl-velke slide__tl slide__tl--1" href="chata">Chata</a>
+            <a class="tl-velke slide__tl slide__tl--2" href="minitabor">Minitábor</a>
+          </div>
+          <div class="makame__pila" aria-hidden="true"><img src="assets/img/uvod/pila-velka.svg" alt="" width="1195" height="875"></div>
+        </article>
+      </div>
+      <div class="slider__ovladani" hidden>
+        <button class="slider__sipka slider__sipka--pred" type="button" aria-label="Předchozí"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M20 0H11L0 13l11 13h9L9 13z"/></svg></button>
+        <div class="slider__tecky"></div>
+        <button class="slider__sipka slider__sipka--dal" type="button" aria-label="Další"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M0 0h9l11 13L9 26H0l11-13z"/></svg></button>
+      </div>
+      <p class="akce-stav" data-akce-stav></p>
     </section>
 
     <!-- ============ 3. NAŠI VEDOUCÍ ============ -->
@@ -71,5 +85,7 @@
 
   <script src="assets/js/udaje.js"></script>
   <script src="assets/js/efekty.js"></script>
+  <script src="assets/js/config-akce.js"></script>
+  <script src="assets/js/akce.js"></script>
 </body>
 </html>
