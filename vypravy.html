@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Přehled výprav – Poutníci, turistický oddíl Žebrák</title>
+  <meta name="description" content="Přehled výprav turistického oddílu Poutníci Žebrák – kdy, kam a s kým. Přidejte si je do kalendáře.">
+  <!-- Písma z Adobe Fonts (projekt msh8cqt): gamay, gamay-condensed, cheesecake. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" id="favicon" data-barva="#D7141A" type="image/svg+xml" href="assets/img/favicon/strom.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon/strom-180.png">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/msh8cqt.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="stranka-vypravy">
+
+  <!-- ============ HLAVIČKA ============ -->
+  <header class="hlavicka">
+    <a class="logo" href="./" aria-label="Poutníci – úvod">Poutníci</a>
+
+    <button class="menu-tl" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="skryte">Menu</span><span class="menu-tl__car" aria-hidden="true"></span>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Hlavní menu">
+      <a class="menu__aktuality" href="aktuality">Aktuality</a>
+      <a class="menu__vypravy" href="vypravy" aria-current="page">Výpravy</a>
+      <a class="menu__kontakty" href="./#kontakty">Kontakty</a>
+      <a class="menu__minitabor" href="minitabor">Minitábor</a>
+      <a class="menu__chata" href="chata">Chata</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ PŘEHLED VÝPRAV (obsah z Google Tabulky, viz assets/js/config-akce.js) ============ -->
+    <section class="list list--vypravy" id="vypravy" data-vypravy>
+      <h1 class="nadpis">Přehled výprav</h1>
+      <div class="vyp" role="table" aria-label="Přehled výprav">
+        <div class="vyp__hlava" role="row">
+          <span role="columnheader">ID</span><span role="columnheader">Od</span><span role="columnheader">Do</span>
+          <span role="columnheader">Kam?</span><span role="columnheader">Hlavní vedoucí</span><span role="columnheader">Asistent</span>
+        </div>
+        <ul class="vyp__telo"></ul>
+      </div>
+      <div class="kal-tlacitka">
+        <a class="tl-kal" data-kalendar="apple" href="#">Přidat do Apple kalendáře<svg class="tl-kal__ikona" viewBox="0 0 14 20" aria-hidden="true"><path d="M1 1h12v18l-6-5-6 5z"/></svg></a>
+        <a class="tl-kal" data-kalendar="google" href="#" target="_blank" rel="noopener">Přidat do Google kalendáře<svg class="tl-kal__ikona" viewBox="0 0 14 20" aria-hidden="true"><path d="M1 1h12v18l-6-5-6 5z"/></svg></a>
+        <p class="kal-tlacitka__pozn">Výpravy se vám pak samy objeví v kalendáři v telefonu a budou se aktualizovat.</p>
+      </div>
+      <p class="akce-stav" data-akce-stav></p>
+    </section>
+  </main>
+
+  <!-- ============ PATIČKA (údaje se vyplňují v assets/js/udaje.js) ============ -->
+  <footer class="paticka" id="paticka"></footer>
+
+  <script src="assets/js/udaje.js"></script>
+  <script src="assets/js/efekty.js"></script>
+  <script src="assets/js/config-akce.js"></script>
+  <script src="assets/js/akce.js"></script>
+</body>
+</html>

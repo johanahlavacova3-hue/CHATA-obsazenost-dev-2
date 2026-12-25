@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akce – Poutníci, turistický oddíl Žebrák</title>
+  <meta name="description" content="Akce turistického oddílu Poutníci Žebrák.">
+  <!-- Písma z Adobe Fonts (projekt msh8cqt): gamay, gamay-condensed, cheesecake. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" id="favicon" data-barva="#D7141A" type="image/svg+xml" href="assets/img/favicon/strom.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon/strom-180.png">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/msh8cqt.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="stranka-akce">
+
+  <!-- ============ HLAVIČKA ============ -->
+  <header class="hlavicka">
+    <a class="logo" href="./" aria-label="Poutníci – úvod">Poutníci</a>
+
+    <button class="menu-tl" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="skryte">Menu</span><span class="menu-tl__car" aria-hidden="true"></span>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Hlavní menu">
+      <a class="menu__aktuality" href="aktuality">Aktuality</a>
+      <a class="menu__vypravy" href="vypravy">Výpravy</a>
+      <a class="menu__kontakty" href="./#kontakty">Kontakty</a>
+      <a class="menu__minitabor" href="minitabor">Minitábor</a>
+      <a class="menu__chata" href="chata">Chata</a>
+    </nav>
+  </header>
+
+  <main>
+    <div data-akce-detail>
+      <!-- ============ AKCE – úvodní slide ============ -->
+      <section class="list list--slider akce__hero" data-hlavicka="modra"></section>
+
+      <!-- ============ AKCE – podrobnosti ============ -->
+      <section class="list list--akce akce__info" id="podrobnosti" hidden>
+        <h2 class="nadpis">Informace</h2>
+        <ul class="info akce__polozky"></ul>
+        <div class="akce__popis odstavec"></div>
+        <div class="akce__mail">
+          <img class="ikona" src="assets/img/akce/obalka.svg" alt="">
+          <div>
+            <h3 class="titulek">Podrobnosti vám pošleme e-mailem</h3>
+            <p class="maly-text">Všechny důležité informace (sraz, co s sebou, cena) dostanete před akcí do mailu. Kdybyste je nedostali nebo měli otázku, napište nám na <a href="mailto:turistika.zebrak@seznam.cz">turistika.zebrak@seznam.cz</a>.</p>
+          </div>
+        </div>
+        <a class="tl-velke tl-velke--svetle akce__zpet" href="aktuality">Zpět na aktuality</a>
+      </section>
+      <p class="akce-stav" data-akce-stav></p>
+    </div>
+  </main>
+
+  <!-- ============ PATIČKA (údaje se vyplňují v assets/js/udaje.js) ============ -->
+  <footer class="paticka" id="paticka"></footer>
+
+  <script src="assets/js/udaje.js"></script>
+  <script src="assets/js/efekty.js"></script>
+  <script src="assets/js/config-akce.js"></script>
+  <script src="assets/js/akce.js"></script>
+</body>
+</html>
